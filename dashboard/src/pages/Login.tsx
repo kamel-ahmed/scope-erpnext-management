@@ -6,11 +6,11 @@ import { Label } from "../components/ui/label"
 import { useFrappeAuth } from "frappe-react-sdk"
 import { Spinner } from "../components/ui/spinner"
 import { toast } from "sonner"
-import { Link } from "react-router-dom"
+import Home from "./Home"
 
 const Login = () => {
 
-    const { currentUser, isLoading, isValidating, login, logout } = useFrappeAuth()
+    const { currentUser, isLoading, isValidating, login } = useFrappeAuth()
     const [userName, setUserName] = useState("")
     const [password, setPassword] = useState("")
 
@@ -33,71 +33,67 @@ const Login = () => {
     }
 
     return (
-        <div className="w-screen h-screen flex items-center justify-center">
+        <div className=" h-screen items-center justify-center">
+
             {currentUser ?
                 <>
+                    <div>
+                        <Home />
 
-                    <div className="w-screen h-screen flex flex-col items-center justify-center">
-
-                        <p>Go To <Link to={"/project"} className="p-2 bg-gray-200">Projects</Link></p>
-
-                        <h1>you loged in by {currentUser}... </h1> <br></br>
-                        <Button onClick={() => logout()
-                            .then(() => { toast.success("loggedOut") })
-                            .catch((error) => {
-                                toast.error(error.message)
-                            })
-                        } >
-                            Logout
-                        </Button>
                     </div>
+
                 </>
                 :
-                <Card className="w-full max-w-sm">
-                    <CardHeader>
-                        <CardTitle className="text-center">Login to your account</CardTitle>
-                        <CardDescription>
-                            Enter your email below to login to your account
-                        </CardDescription>
-
-                    </CardHeader>
-                    <CardContent>
-                        <form>
-                            <div className="flex flex-col gap-6">
-                                <div className="grid gap-2">
-                                    <Label htmlFor="email">Email</Label>
-                                    <Input
-                                        id="email"
-                                        type="email"
-                                        placeholder="m@example.com"
-                                        value={userName}
-                                        onChange={(e) => setUserName(e.target.value)}
+                <div className="w- h-screen flex flex-col items-center justify-center">
 
 
-                                    />
-                                </div>
-                                <div className="grid gap-2">
-                                    <div className="flex items-center">
-                                        <Label htmlFor="password">Password</Label>
+                    <Card className="w-full max-w-sm">
+                        <CardHeader>
+                            <CardTitle className="text-center">Login to your account</CardTitle>
+                            <CardDescription>
+                                Enter your email below to login to your account
+                            </CardDescription>
 
+                        </CardHeader>
+                        <CardContent>
+                            <form>
+                                <div className="flex flex-col gap-6">
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="email">Email</Label>
+                                        <Input
+                                            id="email"
+                                            type="email"
+                                            placeholder="m@example.com"
+                                            value={userName}
+                                            onChange={(e) => setUserName(e.target.value)}
+
+
+                                        />
                                     </div>
-                                    <Input
-                                        id="password"
-                                        type="password"
-                                        value={password}
-                                        onChange={(e) => setPassword(e.target.value)}
+                                    <div className="grid gap-2">
+                                        <div className="flex items-center">
+                                            <Label htmlFor="password">Password</Label>
 
-                                    />
+                                        </div>
+                                        <Input
+                                            id="password"
+                                            type="password"
+                                            value={password}
+                                            onChange={(e) => setPassword(e.target.value)}
+
+                                        />
+                                    </div>
                                 </div>
-                            </div>
-                        </form>
-                    </CardContent>
-                    <CardFooter className="flex-col gap-2">
-                        <Button onClick={handelLogin} type="submit" className="w-30">
-                            Login
-                        </Button>
-                    </CardFooter>
-                </Card>
+                            </form>
+                        </CardContent>
+                        <CardFooter className="flex-col gap-2">
+                            <Button onClick={handelLogin} type="submit" className="w-30">
+                                Login
+                            </Button>
+                        </CardFooter>
+                    </Card>
+
+                </div>
             }
         </div>
     )
