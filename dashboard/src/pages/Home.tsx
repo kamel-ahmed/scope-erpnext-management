@@ -25,6 +25,8 @@ const Home = () => {
 
                 <h1>you loged in as {currentUser} ... </h1> <br></br>
 
+                <div></div>
+
             </div>
         </>
     )

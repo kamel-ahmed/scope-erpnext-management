@@ -1,85 +1,76 @@
-import { useFrappeGetDocList } from "frappe-react-sdk"
+import { useFrappeGetDocList, type Filter } from "frappe-react-sdk"
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow, } from "../components/ui/table"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue, } from "../components/ui/select"
 import { Link } from "react-router-dom";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Nav from "../components/common/Nav";
 import { Spinner } from "../components/ui/spinner";
+import { BadgeCheckIcon, SearchIcon, SignalHighIcon, SignalLowIcon, SignalMediumIcon } from "lucide-react";
+import { Badge } from "../components/ui/badge";
+// import PageSelector from "../components/common/pagination/PageSelector";
+import Pagination from "../components/common/pagination/Pagination";
 
 const Projects = () => {
 
   const [status, setStatus] = useState("")
+  const [Priority, setPriority] = useState("")
+  const [search, setSearch] = useState("")
 
-  const { data, isValidating, error } = useFrappeGetDocList("Project", {
-    fields: ['name', 'project_name', 'status', 'priority', 'expected_start_date', 'expected_end_date', 'percent_complete'],
-    filters: status ? [["status", "=", status]] : undefined
-  })
+  const [pageLimitStart, setPageLimitStart] = useState(0)
+
+  const filters = useMemo(() => {
+    const f: Filter[] = []
+    if (status) {
+      f.push(['status', '=', status])
+    }
+    if (Priority) {
+      f.push(["priority", "=", Priority])
+    }
+    return f
+
+  }, [status, Priority])
+
+
+  const { data , error} = useFrappeGetDocList("Project", {
+    fields: ['name' , 'status', 'priority' , 'project_name' , 'expected_start_date' , 'expected_end_date' , 'percent_complete'],
+    filters: filters,
+    limit: 10,
+    limit_start: pageLimitStart,
+
+
+    orFilters: search ? [
+      ["name", "like", `%${search}%`],
+      ["project_name", "like", `%${search}%`]
+    ] : [],
+  }, [search, status, Priority, pageLimitStart])
+
+
 
   // console.log(data);
 
 
-  // Static Demo Data
-  // const invoices = [
-  //   {
-  //     invoice: "INV001",
-  //     paymentStatus: "Paid",
-  //     totalAmount: "$250.00",
-  //     paymentMethod: "Credit Card",
-  //   },
-  //   {
-  //     invoice: "INV002",
-  //     paymentStatus: "Pending",
-  //     totalAmount: "$150.00",
-  //     paymentMethod: "PayPal",
-  //   },
-  //   {
-  //     invoice: "INV003",
-  //     paymentStatus: "Unpaid",
-  //     totalAmount: "$350.00",
-  //     paymentMethod: "Bank Transfer",
-  //   },
-  //   {
-  //     invoice: "INV004",
-  //     paymentStatus: "Paid",
-  //     totalAmount: "$450.00",
-  //     paymentMethod: "Credit Card",
-  //   },
-  //   {
-  //     invoice: "INV005",
-  //     paymentStatus: "Paid",
-  //     totalAmount: "$550.00",
-  //     paymentMethod: "PayPal",
-  //   },
-  //   {
-  //     invoice: "INV006",
-  //     paymentStatus: "Pending",
-  //     totalAmount: "$200.00",
-  //     paymentMethod: "Bank Transfer",
-  //   },
-  //   {
-  //     invoice: "INV007",
-  //     paymentStatus: "Unpaid",
-  //     totalAmount: "$300.00",
-  //     paymentMethod: "Credit Card",
-  //   },
-  // ]
 
-  if (isValidating) {
-    return <div className="w-screen h-screen flex items-center justify-center"><Spinner className="size-8" /></div>;
-  }
+  // if (isLoading) {
+  //   return <div className="w-screen h-screen flex items-center justify-center">Loading...</div>;
+  // }
+  // if (isValidating) {
+  //   return <div className="w-screen h-screen flex items-center justify-center"><Spinner className="size-8" /></div>;
+  // }
   if (error) {
     return <>{JSON.stringify(error)}</>;
   }
+
 
   return (
     <>
       <Nav />
 
       <div className="w-[85%] m-auto ">
-        <h1 className="scroll-m-20 text-3xl  font-extrabold tracking-tight text-balance">
+        <h1 className="scroll-m-20 text-3xl font-extrabold tracking-tight text-balance text-center mt-5px">
           Projects
         </h1>
-        <div className="my-5">
+
+        <div className="my-5 flex gap-4">
 
           <Select
             onValueChange={setStatus}
@@ -89,25 +80,63 @@ const Projects = () => {
               <SelectValue placeholder="Project Status" />
             </SelectTrigger>
             <SelectContent>
-              {/* <SelectItem >All</SelectItem> */}
+              <SelectItem> All </SelectItem>
               <SelectItem value="Open">Open</SelectItem>
               <SelectItem value="Completed">Completed</SelectItem>
               <SelectItem value="Cancelled">Cancelled</SelectItem>
             </SelectContent>
           </Select>
+
+          <Select
+            onValueChange={setPriority}
+            value={Priority}
+          >
+            <SelectTrigger className="w-[180px]">
+              <SelectValue placeholder="Project Priority" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem >All</SelectItem>
+              <SelectItem value="High">High</SelectItem>
+              <SelectItem value="Medium">Medium</SelectItem>
+              <SelectItem value="low">low</SelectItem>
+            </SelectContent>
+          </Select>
+
+
+
+          <div className="flex align-center items-center gap-1">
+
+            <SearchIcon size={18} className="align-center" />
+            <input
+              className="border rounded pl-2 text-sm p-2 w-[250px]"
+              placeholder="search by ID or Title"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
+
+
         </div>
 
+        <Pagination
+          doctype="Project"
+          pageLimitStart={pageLimitStart}
+          filters={filters}
+          setPageLimitStart={setPageLimitStart}
+        />
 
-        <Table className=" border">
+
+        <Table className=" border mt-5">
           <TableCaption>A list of your system projects.</TableCaption>
           <TableHeader>
             <TableRow>
+              {/* <TableHead className="text-center">num</TableHead> */}
               <TableHead className="w-[200px]">ID</TableHead>
               <TableHead>Titel</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead>Priority</TableHead>
-              <TableHead>expected_start_date</TableHead>
-              <TableHead>expected_end_date</TableHead>
+              <TableHead className="text-center">Status</TableHead>
+              <TableHead className="text-center">expected_start_date</TableHead>
+              <TableHead className="text-center">expected_end_date</TableHead>
+              <TableHead className="text-center">Priority</TableHead>
               <TableCell className="text-right">percent complete</TableCell>
 
             </TableRow>
@@ -118,13 +147,26 @@ const Projects = () => {
             (data?.map((project) => (
               <TableBody key={project.name}>
                 <TableRow>
+                  {/* <TableCell className="text-center font-bold">{index + 1}</TableCell> */}
                   <TableCell className="font-medium">{project.name}</TableCell>
                   <TableCell>{project.project_name}</TableCell>
-                  <TableCell>{project.status}</TableCell>
-                  <TableCell>{project.priority}</TableCell>
-                  <TableCell>{project.expected_start_date ? project.expected_start_date : "not selected"}</TableCell>
-                  <TableCell>{project.expected_end_date ? project.expected_end_date : "not selected"}</TableCell>
-                  <TableCell className="text-right">{project.percent_complete}</TableCell>
+                  <TableCell className="text-center">
+                    {
+                      project.status === "Completed" ? <Badge variant="secondary" className="bg-blue-500 text-white dark:bg-blue-600">
+                        <BadgeCheckIcon />
+                        Completed
+                      </Badge>
+                        :
+                        project.status === "Open" ? <Badge variant="secondary">Open</Badge> : <Badge >Cancelled</Badge>
+                    }
+                  </TableCell>
+
+                  <TableCell className="text-center">{project.expected_start_date ? project.expected_start_date : "not selected"}</TableCell>
+                  <TableCell className="text-center">{project.expected_end_date ? project.expected_end_date : "not selected"}</TableCell>
+                  <TableCell className="text-center">{project.priority === "High" ? <Badge variant="destructive"><SignalHighIcon /> high</Badge>
+                    :
+                    project.priority === "Medium" ? <Badge variant="secondary"><SignalMediumIcon /> Medium</Badge> : <Badge > <SignalLowIcon /> Low</Badge>}</TableCell>
+                  <TableCell className="text-right">{project.percent_complete} %</TableCell>
                 </TableRow>
               </TableBody>
             )))
@@ -133,7 +175,7 @@ const Projects = () => {
               <TableBody>
                 <TableRow>
                   <TableCell colSpan={7} className="text-center text-gray-500 py-4">
-                    There is no data
+                    There is no {status} data
                   </TableCell>
                 </TableRow>
               </TableBody>
@@ -145,6 +187,8 @@ const Projects = () => {
       </div>
     </>
   )
+
+
 }
 
 export default Projects

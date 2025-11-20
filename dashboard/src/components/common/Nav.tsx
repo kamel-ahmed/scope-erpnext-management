@@ -21,7 +21,7 @@ const Nav = () => {
                     <Button 
                         className="bg-red-500 text-black hover:bg-red-700 cursor-pointer"
                         onClick={() => logout()
-                            .then(() => { toast.success("loggedOut") })
+                            .then(() => { toast.warning("goodbye ...") })
                             .then(()=>navigate("/"))
                             .catch((error) => {
                                 toast.error(error.message)
