@@ -1,0 +1,59 @@
+/* to hide navbar */
+.navbar {
+    visibility: hidden;
+}
+
+.page_content {
+    width: 100%;
+    margin-top: 10%;
+}
+
+.new-logo {
+    width: 35%;
+}
+
+.for-login {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    opacity: 0.8;
+}
+
+
+.for-login .page-card {
+    width: 45%;
+    max-width: none;
+    margin: 0;
+    background-color: rgba(0, 0, 0, 0.05);
+    border: none;
+}
+
+.for-login .page-card form {
+    max-width: 487px;
+}
+
+.for-login div h3 {
+    margin: 0 0 20px 0;
+    justify-items: center;
+}
+
+
+.for-login .page-card .page-card-body .forgot-password-message>* , .text-muted{
+    color: black !important;
+}
+
+.for-login .page-card .page-card-body .email-field input , .for-login .page-card .page-card-body .password-field input{
+    padding:20px 0 20px 35px
+}
+
+.for-login .page-card .page-card-body .field-icon{
+    top: 10px;
+}
+
+.for-login .page-card .page-card-body .password-field .toggle-password{
+    top: 10px;
+}
+
+.btn:not(.btn-md):not(.btn-lg){
+    padding: 8px;
+}
