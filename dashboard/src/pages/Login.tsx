@@ -6,8 +6,9 @@ import { Label } from "../components/ui/label"
 import { useFrappeAuth } from "frappe-react-sdk"
 import { Spinner } from "../components/ui/spinner"
 import { toast } from "sonner"
-import Home from "./Home"
 import { Eye, EyeOff } from "lucide-react"
+import Layout from "./Layout"
+
 
 const Login = () => {
 
@@ -16,13 +17,17 @@ const Login = () => {
     const [password, setPassword] = useState("")
     const [showPassword, setShowPassword] = useState(false)
 
+
+
+
     // login function
-    const handelLogin = () => {
+    const handleLogin = () => {
         login({
             username: userName,
             password: password,
         }).then(() => {
             toast.success("you loged in sussesfully")
+            window.location.href = "/";
         }).catch((error) => {
             toast.error(error.message)
         })
@@ -42,15 +47,12 @@ const Login = () => {
 
     return (
         <div className=" h-screen items-center justify-center bg-gray-200 ">
-
             {currentUser ?
-                <>
-                    <div>
-                        <Home />
 
-                    </div>
 
-                </>
+                <Layout />
+
+
                 :
                 <div className="w- h-screen flex flex-row items-center justify-center bg-linear-to-b/srgb from-indigo-500 to-teal-500 
                 bg-[url(https://t4.ftcdn.net/jpg/03/57/34/39/240_F_357343965_u58BFcRrziBVMqgt6liwPHJKcIjHsPnc.jpg)] bg-cover  ">
@@ -73,6 +75,7 @@ const Login = () => {
                                             id="email"
                                             type="email"
                                             placeholder="m@example.com"
+                                            autoComplete="username"
                                             value={userName}
                                             onChange={(e) => setUserName(e.target.value)}
 
@@ -87,29 +90,18 @@ const Login = () => {
                                         <Input
                                             id="password"
                                             type={showPassword ? "text" : "password"}
+                                            placeholder="*****"
+                                            autoComplete="current-password"
                                             value={password}
                                             onChange={(e) => setPassword(e.target.value)}
                                         />
-                                        {
-                                            password === "" ?
-                                                <Eye className="absolute bottom-2 right-3"
-                                                    size={20}
-                                                    onClick={viewPassword}
-                                                />
-                                                :
-                                                (
-                                                    showPassword === true ?
-                                                        <EyeOff className="absolute bottom-2 right-3"
-                                                            size={20}
-                                                            onClick={viewPassword}
-                                                        />
-                                                        :
-                                                        <Eye className="absolute bottom-2 right-3"
-                                                            size={20}
-                                                            onClick={viewPassword}
-                                                        />
-                                                )
-                                        }
+                                        {password && (
+                                            showPassword ? (
+                                                <EyeOff className="absolute text-blue-600  bottom-2 right-3" onClick={viewPassword} />
+                                            ) : (
+                                                <Eye className="absolute text-blue-600 bottom-2 right-3" onClick={viewPassword} />
+                                            )
+                                        )}
 
 
                                     </div>
@@ -117,7 +109,7 @@ const Login = () => {
                             </form>
                         </CardContent>
                         <CardFooter className="flex-col gap-2">
-                            <Button onClick={handelLogin} type="submit" className="w-30">
+                            <Button onClick={handleLogin} type="submit" className="w-30">
                                 Login
                             </Button>
                         </CardFooter>

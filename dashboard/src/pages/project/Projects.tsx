@@ -1,14 +1,11 @@
 import { useFrappeGetDocList, type Filter } from "frappe-react-sdk"
-import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow, } from "../components/ui/table"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue, } from "../components/ui/select"
+import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow, } from "../../components/ui/table"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue, } from "../../components/ui/select"
 import { Link } from "react-router-dom";
 import { useMemo, useState } from "react";
-import Nav from "../components/common/Nav";
-import { Spinner } from "../components/ui/spinner";
 import { BadgeCheckIcon, SearchIcon, SignalHighIcon, SignalLowIcon, SignalMediumIcon } from "lucide-react";
-import { Badge } from "../components/ui/badge";
-// import PageSelector from "../components/common/pagination/PageSelector";
-import Pagination from "../components/common/pagination/Pagination";
+import { Badge } from "../../components/ui/badge";
+import Pagination from "../../components/common/pagination/Pagination";
 
 const Projects = () => {
 
@@ -31,8 +28,8 @@ const Projects = () => {
   }, [status, Priority])
 
 
-  const { data , error} = useFrappeGetDocList("Project", {
-    fields: ['name' , 'status', 'priority' , 'project_name' , 'expected_start_date' , 'expected_end_date' , 'percent_complete'],
+  const { data, error } = useFrappeGetDocList("Project", {
+    fields: ['*'],
     filters: filters,
     limit: 10,
     limit_start: pageLimitStart,
@@ -43,11 +40,6 @@ const Projects = () => {
       ["project_name", "like", `%${search}%`]
     ] : [],
   }, [search, status, Priority, pageLimitStart])
-
-
-
-  // console.log(data);
-
 
 
   // if (isLoading) {
@@ -63,14 +55,20 @@ const Projects = () => {
 
   return (
     <>
-      <Nav />
 
       <div className="w-[85%] m-auto ">
-        <h1 className="scroll-m-20 text-3xl font-extrabold tracking-tight text-balance text-center mt-5px">
+        <h1 className="scroll-m-20 text-3xl font-bold tracking-tight text-balance text-center mt-5">
           Projects
         </h1>
 
         <div className="my-5 flex gap-4">
+
+          <Pagination
+            doctype="Project"
+            pageLimitStart={pageLimitStart}
+            filters={filters}
+            setPageLimitStart={setPageLimitStart}
+          />
 
           <Select
             onValueChange={setStatus}
@@ -118,12 +116,7 @@ const Projects = () => {
 
         </div>
 
-        <Pagination
-          doctype="Project"
-          pageLimitStart={pageLimitStart}
-          filters={filters}
-          setPageLimitStart={setPageLimitStart}
-        />
+
 
 
         <Table className=" border mt-5">

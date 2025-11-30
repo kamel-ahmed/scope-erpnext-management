@@ -7,22 +7,41 @@ import {
   createBrowserRouter,
   RouterProvider,
 } from "react-router-dom";
-import Projects from './pages/Projects.tsx';
-import Login from './pages/Login.tsx';
+import Projects from './pages/project/Projects.tsx';
+// import Login from './pages/Login.tsx';
+import Dashboard from './pages/Dashboard.tsx';
+import ErrorPage from './pages/ErrorPage.tsx';
+import SalesInvoice from './pages/sales invoice/SalesInvoice.tsx';
+import SalesDetails from './pages/sales invoice/SalesDetails.tsx';
+import Profile from './pages/user profile/Profile.tsx';
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: <App />,
+    errorElement: <ErrorPage />,
     children: [
       {
-        index: true,
-        element: <Login />
+        path: "/",
+        element: <Dashboard />
       },
       {
         path: "/project",
         element: <Projects />,
       },
+      {
+        path: "/sales-invoice",
+        element: <SalesInvoice />,
+      },
+      {
+        path: "/sales-invoice/:id",
+        element: <SalesDetails />,
+      },
+      {
+        path: "/user-profile",
+        element: <Profile />,
+      },
+      
     ],
   },
 ],{
