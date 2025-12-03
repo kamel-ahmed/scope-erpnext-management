@@ -1,0 +1,174 @@
+import { PlusCircleIcon } from "lucide-react"
+import { Button } from "../../ui/button"
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger,
+} from "../../ui/dialog"
+import { Input } from "../../ui/input"
+import { useForm } from "react-hook-form"
+import type { Project } from "../../../types/Projects/Project"
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "../../ui/form"
+import LinkField from "../../common/FormFields/LinkField"
+import { useFrappeCreateDoc } from "frappe-react-sdk"
+import { useState } from "react"
+import { toast } from "sonner"
+import { NavLink } from "react-router-dom"
+
+
+const CreateProjectButton = () => {
+
+    const [open, setOpen] = useState(false)
+
+    return (
+
+        <Dialog open={open} onOpenChange={setOpen}>
+
+            <DialogTrigger asChild>
+                <Button variant={"default"}>
+                    <PlusCircleIcon></PlusCircleIcon>
+                    New
+                </Button>
+            </DialogTrigger>
+            <DialogContent className="sm:max-w-[425px]">
+                <DialogHeader>
+                    <DialogTitle className="text-center"> New Project</DialogTitle>
+                    <DialogDescription>
+                        Create a new project
+                    </DialogDescription>
+                </DialogHeader>
+
+
+                <ProjectForm onClose={()=>setOpen(false)}/>
+
+
+
+
+            </DialogContent>
+
+        </Dialog>
+
+    )
+}
+
+export default CreateProjectButton
+
+
+const ProjectForm = ({onClose}:{onClose: VoidFunction}) => {
+
+    const form = useForm<Project>({
+        defaultValues: {
+            project_name: "",
+            project_template: "",
+            company: "",
+        },
+    })
+
+    const { createDoc, loading, isCompleted, error } = useFrappeCreateDoc<Project>()
+
+    const handleSubmit = (data: Project) => {
+        console.log(data);
+        
+        createDoc("Project", data)
+        .then(()=>{
+            onClose()
+        }).then(()=>{
+            toast.success("Project created successfully")
+        })
+
+        // console.log("submited");
+    }
+
+    if (error) {
+        console.log(error);
+        return (
+            
+            <p>
+                {error.message}<br></br>
+                
+            </p>
+
+        )
+    }
+
+    return (
+        <>
+            <Form {...form}>
+
+                <form onSubmit={form.handleSubmit(handleSubmit)}>
+
+                    <div className="grid gap-10">
+
+
+                        {/* Project name field */}
+                        <FormField
+                            control={form.control}
+                            name="project_name"
+                            rules={{
+                                required: 'project name is required', maxLength: {
+                                    value: 150,
+                                    message: "project name lenngth should't be greater than 150 litter"
+                                }
+                            }}
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>Project Name</FormLabel>
+                                    <FormControl>
+                                        <Input placeholder="shadcn" {...field} />
+                                    </FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
+
+                        {/* Template field */}
+                        <FormField
+                            control={form.control}
+                            name="project_template"
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>Project Template</FormLabel>
+                                    <FormControl>
+                                        <LinkField doctype="Project Template" value={field.value} onChange={field.onChange} />
+                                    </FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
+
+                        {/* company field */}
+                        <FormField
+                            control={form.control}
+                            name="company"
+                            rules={{ required: 'company is required' }}
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>company</FormLabel>
+                                    <FormControl>
+                                        <LinkField doctype="Company" value={field.value} onChange={field.onChange} />
+                                    </FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
+
+
+
+                    </div>
+                    <DialogFooter className="mt-5 gap-10 items-center">
+                        <Button variant="link" >
+                            <NavLink className="m-2" to={"/project/new"}>Edit full field</NavLink>
+                        </Button>
+                        <Button type="submit" disabled={loading}>{loading ? "saving..." : "save changeies"}</Button>
+                    </DialogFooter>
+                </form>
+            </Form>
+        </>
+    )
+
+
+}

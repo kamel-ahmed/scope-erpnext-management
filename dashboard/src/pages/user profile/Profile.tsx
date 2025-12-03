@@ -23,7 +23,7 @@ const Profile = () => {
 
   const { data, isLoading: userLoading, error: usererror } = useFrappeGetDoc("User", `${currentUser}`)
 
-  console.log("userdata:", data);
+  // console.log("userdata:", data);
 
 
   // if (userValidate) {

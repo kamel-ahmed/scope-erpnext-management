@@ -10,8 +10,6 @@ import { Spinner } from "../ui/spinner"
 
 const Nav = () => {
     const { currentUser,isLoading, isValidating, logout } = useFrappeAuth()
-    
-    // console.log(data);
 
     const navigate = useNavigate()
 
@@ -33,8 +31,8 @@ const Nav = () => {
                     <MoodToggle  />
 
                     <Link className=" p-2 mx-3 rounded-xl hover:text-red-400" to={"/"}>Dashboard</Link>
-                    <Link className=" p-2 mx-3 rounded-xl hover:text-red-400" to={"/project"}>Projects</Link>
-                    <Link className=" p-2 mx-3 rounded-xl hover:text-red-400" to={"/sales-invoice"}>Sales invoice</Link>
+                    {/* <Link className=" p-2 mx-3 rounded-xl hover:text-red-400" to={"/project"}>Projects</Link>
+                    <Link className=" p-2 mx-3 rounded-xl hover:text-red-400" to={"/sales-invoice"}>Sales invoice</Link> */}
 
                 </div>
                 <div className="flex items-center gap-5">

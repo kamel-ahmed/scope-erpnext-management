@@ -1,9 +1,8 @@
 import { useParams } from 'react-router-dom'
-import Nav from '../../components/common/Nav';
 import { useFrappeGetDoc } from 'frappe-react-sdk';
 import { Spinner } from '../../components/ui/spinner';
 import { Card, CardDescription, CardTitle } from '../../components/ui/card';
-import {Table,TableBody,TableCaption,TableCell,TableHead,TableHeader,TableRow} from "../../components/ui/table"
+import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "../../components/ui/table"
 
 const SalesDetails = () => {
 
@@ -27,6 +26,7 @@ const SalesDetails = () => {
     return (
         <>
             <main className='mt-5'>
+                <h1 className='text-center text-4xl font-bold mb-10' >Invoice details</h1>
 
                 <div className='flex flex-wrap justify-evenly  gap-2'>
 

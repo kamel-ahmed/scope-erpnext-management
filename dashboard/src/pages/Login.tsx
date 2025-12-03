@@ -27,7 +27,8 @@ const Login = () => {
             password: password,
         }).then(() => {
             toast.success("you loged in sussesfully")
-            window.location.href = "/";
+            const redirectPath = import.meta.env.VITE_BASE_PATH || "/"
+            window.location.href = redirectPath;
         }).catch((error) => {
             toast.error(error.message)
         })

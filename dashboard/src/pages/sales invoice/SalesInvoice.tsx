@@ -52,35 +52,29 @@ const SalesInvoice = () => {
                     Sales Invoice
                 </h1>
 
-                
 
-                <div className="my-5 flex gap-4">
 
-                    <Pagination
-                    doctype="Sales Invoice"
-                    pageLimitStart={pageLimitStart}
-                    filters={filters}
-                    setPageLimitStart={setPageLimitStart}
-                />
+                <div className="my-5 flex  justify-between gap-4">
 
-                    <Select
-                        onValueChange={setStatus}
-                        value={status}
-                    >
-                        <SelectTrigger className="w-[180px]">
-                            <SelectValue placeholder="Invoice Status" />
-                        </SelectTrigger>
-                        <SelectContent>
-                            <SelectItem> All </SelectItem>
-                            <SelectItem value="Draft">Draft</SelectItem>
-                            <SelectItem value="Overdue">Overdue</SelectItem>
-                            <SelectItem value="Paid">Paid</SelectItem>
-                            <SelectItem value="Unpaid">Unpaid</SelectItem>
-                            <SelectItem value="Cancelled">Cancelled</SelectItem>
-                        </SelectContent>
-                    </Select>
+                    <div className="flex align-center items-center gap-5">
 
-                    <div className="flex align-center items-center gap-1">
+                        <Select
+                            onValueChange={setStatus}
+                            value={status}
+                        >
+                            <SelectTrigger className="w-[180px]">
+                                <SelectValue placeholder="Invoice Status" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem> All </SelectItem>
+                                <SelectItem value="Draft">Draft</SelectItem>
+                                <SelectItem value="Overdue">Overdue</SelectItem>
+                                <SelectItem value="Paid">Paid</SelectItem>
+                                <SelectItem value="Unpaid">Unpaid</SelectItem>
+                                <SelectItem value="Cancelled">Cancelled</SelectItem>
+                            </SelectContent>
+                        </Select>
+
 
                         <SearchIcon size={18} className="align-center" />
                         <input
@@ -91,10 +85,18 @@ const SalesInvoice = () => {
                         />
                     </div>
 
+                    <Pagination
+                        doctype="Sales Invoice"
+                        pageLimitStart={pageLimitStart}
+                        filters={filters}
+                        setPageLimitStart={setPageLimitStart}
+                    />
+
+
 
                 </div>
 
-                
+
 
 
                 <Table className=" border mt-5">

@@ -1,11 +1,13 @@
-import { useFrappeGetDocList, type Filter } from "frappe-react-sdk"
+import { useFrappeDocTypeEventListener, useFrappeGetDocList, type Filter } from "frappe-react-sdk"
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow, } from "../../components/ui/table"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue, } from "../../components/ui/select"
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { useMemo, useState } from "react";
 import { BadgeCheckIcon, SearchIcon, SignalHighIcon, SignalLowIcon, SignalMediumIcon } from "lucide-react";
 import { Badge } from "../../components/ui/badge";
 import Pagination from "../../components/common/pagination/Pagination";
+import CreateProjectButton from "../../components/features/projects/CreateProjectButton";
+
 
 const Projects = () => {
 
@@ -28,7 +30,7 @@ const Projects = () => {
   }, [status, Priority])
 
 
-  const { data, error } = useFrappeGetDocList("Project", {
+  const { data, error, mutate } = useFrappeGetDocList("Project", {
     fields: ['*'],
     filters: filters,
     limit: 10,
@@ -40,6 +42,10 @@ const Projects = () => {
       ["project_name", "like", `%${search}%`]
     ] : [],
   }, [search, status, Priority, pageLimitStart])
+
+  useFrappeDocTypeEventListener("project", () => {
+    mutate()
+  })
 
 
   // if (isLoading) {
@@ -57,52 +63,55 @@ const Projects = () => {
     <>
 
       <div className="w-[85%] m-auto ">
-        <h1 className="scroll-m-20 text-3xl font-bold tracking-tight text-balance text-center mt-5">
-          Projects
-        </h1>
+        <div className="flex justify-between items-center">
 
-        <div className="my-5 flex gap-4">
+          <h1 className="scroll-m-20 text-3xl font-bold tracking-tight text-balance text-center mt-5">
+            Projects
+          </h1>
 
-          <Pagination
-            doctype="Project"
-            pageLimitStart={pageLimitStart}
-            filters={filters}
-            setPageLimitStart={setPageLimitStart}
-          />
-
-          <Select
-            onValueChange={setStatus}
-            value={status}
-          >
-            <SelectTrigger className="w-[180px]">
-              <SelectValue placeholder="Project Status" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem> All </SelectItem>
-              <SelectItem value="Open">Open</SelectItem>
-              <SelectItem value="Completed">Completed</SelectItem>
-              <SelectItem value="Cancelled">Cancelled</SelectItem>
-            </SelectContent>
-          </Select>
-
-          <Select
-            onValueChange={setPriority}
-            value={Priority}
-          >
-            <SelectTrigger className="w-[180px]">
-              <SelectValue placeholder="Project Priority" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem >All</SelectItem>
-              <SelectItem value="High">High</SelectItem>
-              <SelectItem value="Medium">Medium</SelectItem>
-              <SelectItem value="low">low</SelectItem>
-            </SelectContent>
-          </Select>
+          <CreateProjectButton />
 
 
 
-          <div className="flex align-center items-center gap-1">
+        </div>
+
+        <div className="my-5 flex justify-between gap-4">
+
+
+          <div className="flex align-center items-center gap-5">
+
+            <Select
+              onValueChange={setStatus}
+              value={status}
+            >
+              <SelectTrigger className="w-[180px]">
+                <SelectValue placeholder="Project Status" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem> All </SelectItem>
+                <SelectItem value="Open">Open</SelectItem>
+                <SelectItem value="Completed">Completed</SelectItem>
+                <SelectItem value="Cancelled">Cancelled</SelectItem>
+              </SelectContent>
+            </Select>
+
+            <Select
+              onValueChange={setPriority}
+              value={Priority}
+            >
+              <SelectTrigger className="w-[180px]">
+                <SelectValue placeholder="Project Priority" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem >All</SelectItem>
+                <SelectItem value="High">High</SelectItem>
+                <SelectItem value="Medium">Medium</SelectItem>
+                <SelectItem value="low">low</SelectItem>
+              </SelectContent>
+            </Select>
+
+
+
 
             <SearchIcon size={18} className="align-center" />
             <input
@@ -113,6 +122,16 @@ const Projects = () => {
             />
           </div>
 
+          <div>
+
+            <Pagination
+              doctype="Project"
+              pageLimitStart={pageLimitStart}
+              filters={filters}
+              setPageLimitStart={setPageLimitStart}
+            />
+
+          </div>
 
         </div>
 
@@ -141,7 +160,9 @@ const Projects = () => {
               <TableBody key={project.name}>
                 <TableRow>
                   {/* <TableCell className="text-center font-bold">{index + 1}</TableCell> */}
-                  <TableCell className="font-medium">{project.name}</TableCell>
+                  <TableCell className="font-medium">
+                    <NavLink to={project.name}> {project.name} </NavLink>
+                  </TableCell>
                   <TableCell>{project.project_name}</TableCell>
                   <TableCell className="text-center">
                     {
