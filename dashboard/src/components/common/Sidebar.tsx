@@ -15,7 +15,7 @@ const Sidebar = () => {
 
 
     return (
-        <div className=" w-[100%]">
+        <div className="dark:bg-gray-700 bg-sky-50 w-[100%]">
 
             <div className={`relative border h-[100%] min-h-[100vh] transition-all duration-300 ${isShow ? "w-50" : "w-16"}`}>
                 <Button variant={null} onClick={handleShow} className="m-2 absolute top-2 right-0">
@@ -27,10 +27,10 @@ const Sidebar = () => {
                 <ul className="mt-5">
                     <NavLink to="/project"
                         className={({ isActive }) =>
-                            `block w-full ${isActive ? "dark:bg-sky-400 bg-sky-200" : ""}`
+                            `block w-full ${isActive ? "dark:bg-gray-400 bg-sky-200" : ""}`
                         }
                     >
-                        <li className="py-2 text-lg px-5 dark:hover:bg-sky-400 hover:bg-sky-200 my-2 rounded">
+                        <li className="py-2 text-lg px-5 dark:hover:bg-gray-400 hover:bg-sky-200 my-2 rounded">
                             {isShow && <h1 className="d-block w-[100%]">Projects</h1>}
                             {!isShow && <h1>P</h1>}
                         </li>
@@ -38,10 +38,10 @@ const Sidebar = () => {
 
                     <NavLink to="/sales-invoice"
                         className={({ isActive }) =>
-                            `block w-full ${isActive ? "dark:bg-sky-400 bg-sky-200" : ""}`
+                            `block w-full ${isActive ? "dark:bg-gray-400 bg-sky-200" : ""}`
                         }
                     >
-                        <li className="py-2 text-lg px-5 dark:hover:bg-sky-400 hover:bg-sky-200 my-2 rounded">
+                        <li className="py-2 text-lg px-5 dark:hover:bg-gray-400 hover:bg-sky-200 my-2 rounded">
                             {isShow && <h1 className="d-block w-[100%]" >Sales Invoice</h1>}
                             {!isShow && <h1>S-I</h1>}
                         </li>

@@ -26,9 +26,9 @@ const Dashboard = () => {
 
             {/* <div className=""> */}
 
-                <div className=" mt-5 flex flex-row flex-wrap justify-center gap-4 ">
+                <div className=" mt-5 flex flex-row flex-wrap justify-center gap-4  ">
 
-                    <Card className=" w-[25%] min-w-xs mb-5">
+                    <Card className="dark:bg-gray-700 w-[25%] min-w-xs mb-5">
                         <CardHeader>
                             <CardDescription>Total Projects</CardDescription>
                             <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
@@ -45,7 +45,7 @@ const Dashboard = () => {
                             </div>
                         </CardFooter> */}
                     </Card>
-                    <Card className=" w-[25%] min-w-xs mb-5">
+                    <Card className="dark:bg-gray-700 w-[25%] min-w-xs mb-5">
                         <CardHeader>
                             <CardDescription>Total Customers</CardDescription>
                             <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
@@ -55,7 +55,7 @@ const Dashboard = () => {
                         </CardHeader>
                         
                     </Card>
-                    <Card className=" w-[25%] min-w-xs mb-5">
+                    <Card className="dark:bg-gray-700 w-[25%] min-w-xs mb-5">
                         <CardHeader>
                             <CardDescription>Total Users</CardDescription>
                             <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
@@ -65,7 +65,7 @@ const Dashboard = () => {
                         </CardHeader>
                         
                     </Card>
-                    <Card className=" w-[25%] min-w-xs mb-5">
+                    <Card className="dark:bg-gray-700 w-[25%] min-w-xs mb-5">
                         <CardHeader>
                             <CardDescription>Avilable currency </CardDescription>
                             <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
@@ -76,7 +76,7 @@ const Dashboard = () => {
                         </CardHeader>
                         
                     </Card>
-                    <Card className=" w-[25%] min-w-xs mb-5">
+                    <Card className="dark:bg-gray-700 w-[25%] min-w-xs mb-5">
                         <CardHeader>
                             <CardDescription>Sales Invoices</CardDescription>
                             <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
@@ -86,7 +86,7 @@ const Dashboard = () => {
                         </CardHeader>
                         
                     </Card>
-                    <Card className=" w-[25%] min-w-xs mb-5">
+                    <Card className="dark:bg-gray-700 w-[25%] min-w-xs mb-5">
                         <CardHeader>
                             <CardDescription>Purchase Invoice</CardDescription>
                             <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">

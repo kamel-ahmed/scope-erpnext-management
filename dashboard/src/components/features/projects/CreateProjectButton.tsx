@@ -18,6 +18,8 @@ import { useFrappeCreateDoc } from "frappe-react-sdk"
 import { useState } from "react"
 import { toast } from "sonner"
 import { NavLink } from "react-router-dom"
+import { getUserDefault } from "../../../lib/defaults"
+
 
 
 const CreateProjectButton = () => {
@@ -29,7 +31,7 @@ const CreateProjectButton = () => {
         <Dialog open={open} onOpenChange={setOpen}>
 
             <DialogTrigger asChild>
-                <Button variant={"default"}>
+                <Button variant="default" size="lg">
                     <PlusCircleIcon></PlusCircleIcon>
                     New
                 </Button>
@@ -64,11 +66,11 @@ const ProjectForm = ({onClose}:{onClose: VoidFunction}) => {
         defaultValues: {
             project_name: "",
             project_template: "",
-            company: "",
+            company: getUserDefault('company')
         },
     })
 
-    const { createDoc, loading, isCompleted, error } = useFrappeCreateDoc<Project>()
+    const { createDoc, loading, error } = useFrappeCreateDoc<Project>()
 
     const handleSubmit = (data: Project) => {
         console.log(data);
@@ -88,7 +90,10 @@ const ProjectForm = ({onClose}:{onClose: VoidFunction}) => {
         return (
             
             <p>
-                {error.message}<br></br>
+                {error._server_messages}<br></br>
+                try Again <br></br>
+                <CreateProjectButton />
+                
                 
             </p>
 

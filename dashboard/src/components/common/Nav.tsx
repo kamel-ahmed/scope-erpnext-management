@@ -24,7 +24,7 @@ const Nav = () => {
     // }
 
     return (
-        <div className="border  w-[100%] p-4 ">
+        <div className="border dark:bg-gray-700 bg-sky-50 w-[100%] p-4 ">
             <div className=" flex justify-between items-center px-5">
                 <div>
 

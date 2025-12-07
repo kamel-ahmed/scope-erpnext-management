@@ -31,21 +31,21 @@ const SalesDetails = () => {
                 <div className='flex flex-wrap justify-evenly  gap-2'>
 
                     <div className='min-w-[300px]'>
-                        <Card className=" p-2 min-w-xs mb-2 gap-2">
+                        <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
                             <CardDescription>Invoice Number</CardDescription>
                             <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
                                 {data.name}
                             </CardTitle>
                         </Card>
 
-                        <Card className=" p-2 min-w-xs mb-2 gap-2">
+                        <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
                             <CardDescription>Customer Name</CardDescription>
                             <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
                                 {data.customer}
                             </CardTitle>
                         </Card>
 
-                        <Card className=" p-2 min-w-xs mb-2 gap-2">
+                        <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
                             <CardDescription className='pl--5'>Company Name</CardDescription>
                             <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
                                 {data.company}
@@ -54,7 +54,7 @@ const SalesDetails = () => {
 
                     </div>
                     <div className='min-w-[300px]'>
-                        <Card className=" p-2 min-w-xs mb-2 gap-2">
+                        <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
 
                             <CardDescription>Posting Date</CardDescription>
                             <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
@@ -64,7 +64,7 @@ const SalesDetails = () => {
 
                         </Card>
 
-                        <Card className=" p-2 min-w-xs mb-2 gap-2">
+                        <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
 
                             <CardDescription className='pl--5'>Posting Time</CardDescription>
                             <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
@@ -74,7 +74,7 @@ const SalesDetails = () => {
 
                         </Card>
 
-                        <Card className=" p-2 min-w-xs mb-2 gap-2">
+                        <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
 
                             <CardDescription>Payment Due Date</CardDescription>
                             <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
@@ -84,7 +84,7 @@ const SalesDetails = () => {
 
                         </Card>
 
-                        <Card className=" p-2 min-w-xs mb-2 gap-2">
+                        <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
 
                             <CardDescription>Customer Name</CardDescription>
                             <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
@@ -95,7 +95,7 @@ const SalesDetails = () => {
                         </Card>
                     </div>
                     <div className='min-w-[300px]'>
-                        <Card className=" p-2 min-w-xs mb-2 gap-2">
+                        <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
 
                             <CardDescription>Customer Name</CardDescription>
                             <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
@@ -105,7 +105,7 @@ const SalesDetails = () => {
 
                         </Card>
 
-                        <Card className=" p-2 min-w-xs mb-2 gap-2">
+                        <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
 
                             <CardDescription className='pl--5'>Company Name</CardDescription>
                             <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
@@ -115,7 +115,7 @@ const SalesDetails = () => {
 
                         </Card>
 
-                        <Card className=" p-2 min-w-xs mb-2 gap-2">
+                        <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
 
                             <CardDescription>Customer Name</CardDescription>
                             <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
@@ -125,7 +125,7 @@ const SalesDetails = () => {
 
                         </Card>
 
-                        <Card className=" p-2 min-w-xs mb-2 gap-2">
+                        <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
 
                             <CardDescription>Customer Name</CardDescription>
                             <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
@@ -140,7 +140,7 @@ const SalesDetails = () => {
 
                 <div className='w-[90%] m-auto'>
                     <h1>Items</h1>
-                    <Table className=" border mt-5">
+                    <Table className="dark:bg-gray-700 border mt-5">
                         <TableCaption>A list of your item in Sales Invoice.</TableCaption>
                         <TableHeader>
                             <TableRow>

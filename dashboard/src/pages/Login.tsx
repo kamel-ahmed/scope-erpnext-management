@@ -59,7 +59,7 @@ const Login = () => {
                 bg-[url(https://t4.ftcdn.net/jpg/03/57/34/39/240_F_357343965_u58BFcRrziBVMqgt6liwPHJKcIjHsPnc.jpg)] bg-cover  ">
 
 
-                    <Card className="w-full max-w-[40%] border-2 h-[55%] flex flex-col pt-20 border-none shadow-none rounded-r-none shadow-2xl opacity-85">
+                    <Card className="w-full dark:bg-gray-800 max-w-[40%] border-2 h-[55%] flex flex-col pt-20 border-none shadow-none rounded-r-none shadow-2xl opacity-80">
                         <CardHeader>
                             <CardTitle className="text-center">Login to your account</CardTitle>
                             <CardDescription>

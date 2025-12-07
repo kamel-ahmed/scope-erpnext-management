@@ -46,11 +46,11 @@ const Profile = () => {
         <h1 className='text-xl font-bold text-center my-5'>User profile</h1>
         <div className="flex justify-evenly gap-5 flex-wrap ">
           
-          <Card className="px-10 w-[45%] gap-4 min-w-xs mb-5 text-xl">
+          <Card className="dark:bg-gray-700 px-10 w-[45%] gap-4 min-w-xs mb-5 text-xl">
             <h3 className='text-center text-xl italic'>User Details</h3>
 
             {data.user_image ? (
-              <Card className='p-1'>
+              <Card className='dark:bg-gray-600 p-1'>
 
                 <CardHeader className=' px-2 gap-0'>
                   <CardTitle className=" flex justify-center w-[25%] m-auto ml-4 text-base  font-semibold tabular-nums @[250px]/card:text-3xl">
@@ -64,7 +64,7 @@ const Profile = () => {
               null
             }
 
-            <Card className='p-1'>
+            <Card className='dark:bg-gray-600 p-1'>
               <CardHeader className='px-2 gap-0'>
                 <CardDescription>Name</CardDescription>
                 <CardTitle className="ml-4 text-base  font-semibold tabular-nums @[250px]/card:text-3xl">
@@ -73,7 +73,7 @@ const Profile = () => {
               </CardHeader>
             </Card>
 
-            <Card className='p-1'>
+            <Card className='dark:bg-gray-600 p-1'>
               <CardHeader className='px-2 gap-0'>
                 <CardDescription>User Name</CardDescription>
                 <CardTitle className="ml-4 text-base font-semibold tabular-nums @[250px]/card:text-3xl">
@@ -82,7 +82,7 @@ const Profile = () => {
               </CardHeader>
             </Card>
 
-            <Card className='p-1'>
+            <Card className='dark:bg-gray-600 p-1'>
 
               <CardHeader className='px-2 gap-0'>
                 <CardDescription>Email Address</CardDescription>
@@ -92,7 +92,7 @@ const Profile = () => {
               </CardHeader>
             </Card>
 
-            <Card className='p-1'>
+            <Card className='dark:bg-gray-600 p-1'>
 
               <CardHeader className='px-2 gap-0'>
                 <CardDescription>First Name </CardDescription>
@@ -103,7 +103,7 @@ const Profile = () => {
             </Card>
 
             {data.last_name ?
-              <Card className='p-1'>
+              <Card className='dark:bg-gray-600 p-1'>
 
                 <CardHeader className='px-2 gap-0'>
                   <CardDescription>Last Name </CardDescription>
@@ -116,7 +116,7 @@ const Profile = () => {
               null
             }
 
-            <Card className='p-1'>
+            <Card className='dark:bg-gray-600 p-1'>
 
               <CardHeader className='px-2 gap-0'>
                 <CardDescription>Full Name </CardDescription>
@@ -126,7 +126,7 @@ const Profile = () => {
               </CardHeader>
             </Card>
 
-            <Card className='p-1'>
+            <Card className='dark:bg-gray-600 p-1'>
 
               <CardHeader className='px-2 gap-0'>
                 <CardDescription>Time zone </CardDescription>
@@ -138,13 +138,13 @@ const Profile = () => {
 
           </Card>
 
-          <Card className="px-10 w-[45%] min-w-xs mb-5">
+          <Card className="dark:bg-gray-700 px-10 w-[45%] min-w-xs mb-5">
             <h3 className='text-center text-xl italic'>additional  Information</h3>
 
 
             {
               data.gender ?
-                <Card className='p-1'>
+                <Card className='dark:bg-gray-600 p-1'>
 
                   <CardHeader className='px-2 gap-0'>
                     <CardDescription>Gender</CardDescription>
@@ -159,7 +159,7 @@ const Profile = () => {
             }
             {
               data.birth_date ?
-                <Card className='p-1'>
+                <Card className='dark:bg-gray-600 p-1'>
 
                   <CardHeader className='px-2 gap-0'>
                     <CardDescription>Date Of Birth</CardDescription>
@@ -174,7 +174,7 @@ const Profile = () => {
             }
             {
               data.phone ?
-                <Card className='p-1'>
+                <Card className='dark:bg-gray-600 p-1'>
                   <CardHeader className='px-2 gap-0'>
                     <CardDescription>Phone Number1</CardDescription>
                     <CardTitle className="ml-4 text-base font-semibold tabular-nums @[250px]/card:text-3xl">
@@ -188,7 +188,7 @@ const Profile = () => {
             }
             {
               data.mobile_no ?
-                <Card className='p-1'>
+                <Card className='dark:bg-gray-600 p-1'>
                   <CardHeader className='px-2 gap-0'>
                     <CardDescription>Phone Number2</CardDescription>
                     <CardTitle className="ml-4 text-base font-semibold tabular-nums @[250px]/card:text-3xl">
@@ -202,7 +202,7 @@ const Profile = () => {
             }
             {
               data.interest ?
-                <Card>
+                <Card className='dark:bg-gray-600 '>
                   <CardHeader className='px-2 gap-0'>
                     <CardDescription>interest</CardDescription>
                     {/* {data.interest} */}
@@ -218,7 +218,7 @@ const Profile = () => {
                 null
             }
 
-            <Card className='p-1'>
+            <Card className='dark:bg-gray-600 p-1'>
 
               <CardHeader className='px-2 gap-0'>
                 <CardDescription>Time zone </CardDescription>

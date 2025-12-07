@@ -11,7 +11,7 @@ const ProjectDetails = () => {
 
     const { data, isLoading, isValidating, error } = useFrappeGetDoc("Project", `${id}`)
     console.log(id);
-    // console.log(data);
+    console.log(data);
 
     if (isLoading) {
         return <div className="w-screen h-screen flex items-center justify-center">Loading...</div>;
@@ -32,21 +32,21 @@ const ProjectDetails = () => {
                 <div className='flex flex-wrap justify-evenly  gap-2'>
 
                     <div className='w-[45%] max-w-1/2 '>
-                        <Card className=" p-2 min-w-xs mb-2 gap-2">
+                        <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
                             <CardDescription>Project ID</CardDescription>
                             <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
                                 {data.name}
                             </CardTitle>
                         </Card>
 
-                        <Card className=" p-2 min-w-xs mb-2 gap-2">
+                        <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
                             <CardDescription className='pl--5'>project Title</CardDescription>
                             <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
                                 {data.project_name}
                             </CardTitle>
                         </Card>
 
-                        <Card className=" p-2 min-w-xs mb-2 gap-2">
+                        <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
                             <CardDescription>Status</CardDescription>
                             <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
                                 {
@@ -60,7 +60,7 @@ const ProjectDetails = () => {
                             </CardTitle>
                         </Card>
 
-                        <Card className=" p-2 min-w-xs mb-2 gap-2">
+                        <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
                             <CardDescription>IsActive?</CardDescription>
                             <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
                                 {data.is_active}
@@ -72,7 +72,7 @@ const ProjectDetails = () => {
 
 
                     <div className='w-[45%] max-w-1/2 '>
-                        <Card className=" p-2 min-w-xs mb-2 gap-2">
+                        <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
 
                             <CardDescription>expected start date</CardDescription>
                             <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
@@ -82,7 +82,7 @@ const ProjectDetails = () => {
 
                         </Card>
 
-                        <Card className=" p-2 min-w-xs mb-2 gap-2">
+                        <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
 
                             <CardDescription className='pl--5'>expected end date</CardDescription>
                             <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
@@ -93,7 +93,7 @@ const ProjectDetails = () => {
 
                         </Card>
 
-                        <Card className=" p-2 min-w-xs mb-2 gap-2">
+                        <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
 
                             <CardDescription>Priority</CardDescription>
                             <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
@@ -105,7 +105,7 @@ const ProjectDetails = () => {
                             </CardTitle>
                         </Card>
 
-                        <Card className=" p-2 min-w-xs mb-2 gap-2">
+                        <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
 
                             <CardDescription>day to send</CardDescription>
                             <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
@@ -118,7 +118,7 @@ const ProjectDetails = () => {
 
 
                     <div className='w-[45%] max-w-1/2  min-w-30'>
-                        <Card className=" p-2 min-w-xs mb-2 gap-2">
+                        <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
 
                             <CardDescription>Customer Name</CardDescription>
                             <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
@@ -128,7 +128,7 @@ const ProjectDetails = () => {
 
                         </Card>
 
-                        <Card className=" p-2 min-w-xs mb-2 gap-2">
+                        <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
 
                             <CardDescription className='pl--5'>Company Name</CardDescription>
                             <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
@@ -138,7 +138,7 @@ const ProjectDetails = () => {
 
                         </Card>
 
-                        <Card className=" p-2 min-w-xs mb-2 gap-2">
+                        <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
 
                             <CardDescription>Customer Name</CardDescription>
                             <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
@@ -148,7 +148,7 @@ const ProjectDetails = () => {
 
                         </Card>
 
-                        <Card className=" p-2 min-w-xs mb-2 gap-2">
+                        <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
 
                             <CardDescription>Customer Name</CardDescription>
                             <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">

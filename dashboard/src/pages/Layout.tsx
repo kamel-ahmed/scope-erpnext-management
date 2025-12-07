@@ -10,7 +10,7 @@ const Layout = () => {
     return (
         <>
             {currentUser ?
-                <div className="flex">
+                <div className="dark:bg-gray-800  flex">
 
                     <div>
                         

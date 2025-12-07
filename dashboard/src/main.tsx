@@ -10,6 +10,7 @@ import SalesInvoice from './pages/sales invoice/SalesInvoice.tsx';
 import SalesDetails from './pages/sales invoice/SalesDetails.tsx';
 import Profile from './pages/user profile/Profile.tsx';
 import ProjectDetails from './pages/project/ProjectDetails.tsx';
+// import NewProject from './pages/project/NewProject.tsx';
 
 const router = createBrowserRouter([
   {
@@ -25,6 +26,10 @@ const router = createBrowserRouter([
         path: "/project",
         element: <Projects />,
       },
+      // {
+      //   path: "/project/new",
+      //   element: <NewProject />,
+      // },
       {
         path: "/project/:id",
         element: <ProjectDetails />,
@@ -47,6 +52,23 @@ const router = createBrowserRouter([
 ],{
   basename: import.meta.env.VITE_BASE_PATH || "/"
 });
+
+if (import.meta.env.DEV) {
+  fetch('/api/method/scope.www.dashboard.get_context_for_dev', {
+    method: 'POST',
+  })
+  .then(response => response.json())
+  .then((values) => {
+    const v = JSON.parse(values.message)
+    //@ts-expect-error
+    if (!window.frappe) window.frappe = {};
+    //@ts-ignore
+    window.frappe.boot = v
+    
+    
+  }
+  )
+} 
 
 createRoot(document.getElementById('root')!).render(
   <>
