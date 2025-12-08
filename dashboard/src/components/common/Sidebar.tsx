@@ -15,7 +15,7 @@ const Sidebar = () => {
 
 
     return (
-        <div className="dark:bg-gray-700 bg-sky-50 w-[100%]">
+        <div className="dark:bg-gray-700 bg-sky-50 w-[100%] h-[100%]">
 
             <div className={`relative border h-[100%] min-h-[100vh] transition-all duration-300 ${isShow ? "w-50" : "w-16"}`}>
                 <Button variant={null} onClick={handleShow} className="m-2 absolute top-2 right-0">

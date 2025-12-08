@@ -84,7 +84,7 @@
             
             <h3 style="text-align: center;">
                 {%if boot.theme.logo %}
-                    <img src={{boot.theme.logo}} width="100px" height="100px"
+                    <img src={{ boot.theme.get("logo", "") if boot.theme else '' }} width="100px" height="100px"
                 alt="custom_logo" /><br>
                 {%else%}
                     {{ logo_section() }}

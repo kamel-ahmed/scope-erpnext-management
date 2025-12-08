@@ -11,15 +11,16 @@ app_license = "mit"
 # required_apps = []
 
 # Each item in the list will be shown as an app in the apps page
-# add_to_apps_screen = [
-# 	{
-# 		"name": "scope",
-# 		"logo": "/assets/scope/logo.png",
-# 		"title": "Scope",
-# 		"route": "/scope",
-# 		"has_permission": "scope.api.permission.has_app_permission"
-# 	}
-# ]
+add_to_apps_screen = [
+	{
+		"name": "scope",
+		"logo": "assets/scope/dashboard/vite.svg",
+		"title": "Dashboard",
+		"route": "/dashboard",
+        "discription": "my custom app"
+		# "has_permission": "true"
+	}
+]
 
 # Includes in <head>
 # ------------------
@@ -242,6 +243,9 @@ app_license = "mit"
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
 
+
+
 update_website_context = "scope.boot.website_boot"
+
 
 website_route_rules = [{'from_route': '/dashboard/<path:app_path>', 'to_route': 'dashboard'},]
