@@ -47,7 +47,7 @@ const SalesInvoice = () => {
     return (
         <>
 
-            <div className="w-[85%] m-auto ">
+            <div className="w-[90%] m-auto ">
                 <h1 className="scroll-m-20 text-3xl font-bold tracking-tight text-center mt-5">
                     Sales Invoice
                 </h1>

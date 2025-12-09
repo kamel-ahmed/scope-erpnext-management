@@ -10,6 +10,7 @@ import SalesInvoice from './pages/sales invoice/SalesInvoice.tsx';
 import SalesDetails from './pages/sales invoice/SalesDetails.tsx';
 import Profile from './pages/user profile/Profile.tsx';
 import ProjectDetails from './pages/project/ProjectDetails.tsx';
+import Tasks from './pages/tasks/Tasks.tsx';
 // import NewProject from './pages/project/NewProject.tsx';
 
 const router = createBrowserRouter([
@@ -33,6 +34,10 @@ const router = createBrowserRouter([
       {
         path: "/project/:id",
         element: <ProjectDetails />,
+      },
+      {
+        path: "/tasks",
+        element: <Tasks />,
       },
       {
         path: "/sales-invoice",

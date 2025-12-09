@@ -25,6 +25,7 @@ const Sidebar = () => {
                 {!isShow && <h1 className="text-center py-5 italic text-2xl"></h1>}
 
                 <ul className="mt-5">
+                    
                     <NavLink to="/project"
                         className={({ isActive }) =>
                             `block w-full ${isActive ? "dark:bg-gray-400 bg-sky-200" : ""}`
@@ -35,6 +36,19 @@ const Sidebar = () => {
                             {!isShow && <h1>P</h1>}
                         </li>
                     </NavLink>
+
+
+                    <NavLink to="/tasks"
+                        className={({ isActive }) =>
+                            `block w-full ${isActive ? "dark:bg-gray-400 bg-sky-200" : ""}`
+                        }
+                    >
+                        <li className="py-2 text-lg px-5 dark:hover:bg-gray-400 hover:bg-sky-200 my-2 rounded">
+                            {isShow && <h1 className="d-block w-[100%]">Tasks</h1>}
+                            {!isShow && <h1>T</h1>}
+                        </li>
+                    </NavLink>
+
 
                     <NavLink to="/sales-invoice"
                         className={({ isActive }) =>

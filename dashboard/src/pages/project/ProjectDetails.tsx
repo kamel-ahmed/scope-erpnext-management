@@ -10,8 +10,8 @@ const ProjectDetails = () => {
     const { id } = useParams()
 
     const { data, isLoading, isValidating, error } = useFrappeGetDoc("Project", `${id}`)
-    console.log(id);
-    console.log(data);
+    // console.log(id);
+    // console.log(data);
 
     if (isLoading) {
         return <div className="w-screen h-screen flex items-center justify-center">Loading...</div>;
@@ -160,18 +160,6 @@ const ProjectDetails = () => {
                     </div>
 
                 </div>
-
-                {/* <div className='w-[90%] m-auto'>
-                    <h1>Items</h1>
-
-                    <div className='flex justify-around'>
-                        <h2 className='text-lg font-bold'>total Quantity: {data.total_qty}</h2>
-                        <h2 className='text-lg font-bold'>total Amount: {data.total}</h2>
-                    </div>
-
-                </div> */}
-
-
 
             </main>
         </>
