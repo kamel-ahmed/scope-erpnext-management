@@ -1,7 +1,6 @@
-import type { Task } from '../../../types/Projects/Task'
-import PriorityIcon from './PriorityIcon'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuCheckboxItem, DropdownMenuTrigger } from "../../../components/ui/dropdown-menu"
-import { AlertCircle, SignalHigh, SignalLow, SignalMedium } from 'lucide-react'
+import type { Task } from '../../../../types/Projects/Task'
+import PriorityIcon from '../priority/PriorityIcon'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuCheckboxItem, DropdownMenuTrigger } from "../../../../components/ui/dropdown-menu"
 import { useFrappeUpdateDoc } from 'frappe-react-sdk'
 import { toast } from 'sonner'
 
@@ -22,13 +21,13 @@ const PrioritySelector = ({ priority, taskID, mutate }: Props) => {
         updateDoc("Task", taskID, {
             priority: priority
         }).then(() => {
-            toast.success(`priority Changed to: ${priority}`, {
+            toast.success(`${taskID} priority Changed to: ${priority}`, {
                 position: "top-center",
                 className: "dark:bg-gray-600"
             });
             mutate()
-            // window.location.href = "/tasks"
-
+        }).catch((error) => {
+            toast.warning(error.message)
         })
 
     }
@@ -48,7 +47,7 @@ const PrioritySelector = ({ priority, taskID, mutate }: Props) => {
                         onCheckedChange={() => onPriorityChange("Urgent")}
                         className='dark:hover:bg-gray-800'
                     >
-                        <AlertCircle className='fill-red-400 text-white' />
+                        <PriorityIcon priority='Urgent' />
                         <span>Urgent</span>
                     </DropdownMenuCheckboxItem>
 
@@ -58,7 +57,7 @@ const PrioritySelector = ({ priority, taskID, mutate }: Props) => {
                         onCheckedChange={() => onPriorityChange("High")}
                         className='dark:hover:bg-gray-800'
                     >
-                        <SignalHigh />
+                        <PriorityIcon priority='High' />
                         <span>High</span>
                     </DropdownMenuCheckboxItem>
 
@@ -68,7 +67,7 @@ const PrioritySelector = ({ priority, taskID, mutate }: Props) => {
                         onCheckedChange={() => onPriorityChange("Medium")}
                         className='dark:hover:bg-gray-800'
                     >
-                        <SignalMedium />
+                        <PriorityIcon priority='Medium' />
                         <span>Medium</span>
                     </DropdownMenuCheckboxItem>
 
@@ -78,7 +77,7 @@ const PrioritySelector = ({ priority, taskID, mutate }: Props) => {
                         onCheckedChange={() => onPriorityChange("Low")}
                         className='dark:hover:bg-gray-800'
                     >
-                        <SignalLow />
+                        <PriorityIcon priority='Low' />
                         <span>Low</span>
                     </DropdownMenuCheckboxItem>
 

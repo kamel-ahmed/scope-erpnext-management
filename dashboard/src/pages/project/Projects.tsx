@@ -43,11 +43,6 @@ const Projects = () => {
     ] : [],
   }, [search, status, Priority, pageLimitStart])
 
-  // listening to doctype events (create , update )
-  useFrappeDocTypeEventListener("project", () => {
-    mutate()
-  })
-
 
   // if (isLoading) {
   //   return <div className="w-screen h-screen flex items-center justify-center">Loading...</div>;
@@ -70,7 +65,7 @@ const Projects = () => {
             Projects
           </h1>
 
-          <CreateProjectButton />
+          <CreateProjectButton mutate={mutate}  onClose= {()=>{}}/>
 
 
 

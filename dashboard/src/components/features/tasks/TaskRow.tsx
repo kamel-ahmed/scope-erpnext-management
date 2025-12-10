@@ -1,26 +1,47 @@
 import type { Task } from "../../../types/Projects/Task"
-import PrioritySelector from "./PrioritySelector"
+import PrioritySelector from "./priority/PrioritySelector"
+import StatusSelector from "./status/StatusSelector"
 
 type Props = {
-  task:Pick<Task , 'name' | 'subject' | 'status' | 'exp_start_date' | 'exp_end_date' | 'progress' | 'priority'| '_assign'>,
-  mutate: ()=>void
+  task: Pick<Task, 'name' | 'subject' | 'status' | 'exp_start_date' | 'exp_end_date' | 'progress' | 'priority' | '_assign'>,
+  mutate: () => void
 }
 
-const TaskRow = ({task, mutate}: Props) => {
+const TaskRow = ({ task, mutate }: Props) => {
   return (
-    <div className="flex gap-5 my-5 text-sm items-center">
+    <div className="flex items-center justify-between rounded-sm space-x-1.5 p-3 border-b  hover:bg-muted dark:hover:bg-gray-600">
+      <div className="flex items-center gap-5">
 
-      <div className="border rounded-sm"><PrioritySelector priority={task.priority} taskID={task.name} mutate={mutate}/></div>
-      <div>{task.name}</div>
-      <div>{task.subject}</div>
-      <div>{task.status}</div>
-      <div>{task.exp_start_date}</div>
-      <div>{task.exp_end_date}</div>
-      <div>{task.progress}</div>
-      <div>{task._assign} </div>
+        {/* Task Priority */}
+        <div className="flex items-center justify-center h-4 border-r-3 hover:bg-gray-200 dark:hover:bg-gray-500">
+          <PrioritySelector priority={task.priority} taskID={task.name} mutate={mutate} />
+        </div>
+        <p className="px-2 ">{task.name}</p>
 
-             
-      
+        {/* Task Status  */}
+        <div className="flex items-center w-[135px] h- border-r-3 hover:bg-gray-200 dark:hover:bg-gray-500">
+          <StatusSelector status={task.status} taskID={task.name} mutate={mutate} />
+
+        </div>
+        {/* <p className="w-[50px] ">{task.progress} %</p> */}
+
+        {/* <div className="flex items-center justify-center  h-4"> 
+
+           <StatusSelector status={task.status} taskID={task.name} mutate={mutate} /> 
+ 
+        </div> */}
+        <p className="text-sm font-medium">{task.subject}</p>
+
+      </div>
+
+
+      <div className="flex items-center space-x-3">
+
+        <span className="text-xs text-muted-foreground font-light">
+        </span>
+        {/* <PrioritySelector priority={task.priority} taskID={task.name} mutate={mutate} /> */}
+      </div>
+
     </div>
   )
 }

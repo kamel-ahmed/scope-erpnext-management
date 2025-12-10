@@ -1,5 +1,5 @@
 import { AlertCircle, SignalHigh, SignalLow, SignalMedium } from 'lucide-react'
-import type { Task } from '../../../types/Projects/Task'
+import type { Task } from '../../../../types/Projects/Task'
 
 type Props = {
     priority: Task['priority']

@@ -1,72 +1,117 @@
-import { useFrappeGetDocList } from "frappe-react-sdk"
+import { useFrappeGetDocList, type Filter } from "frappe-react-sdk"
 import TaskRow from "../../components/features/tasks/TaskRow"
 import type { Task } from "../../types/Projects/Task"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../../components/ui/select"
+import { useMemo, useState } from "react"
+import { Button } from "../../components/ui/button"
 
 
 const Tasks = () => {
-    const {data , isLoading, error , mutate } = useFrappeGetDocList<Task>("Task", {
-        fields: ['name' , 'subject' , 'status' , 'exp_start_date' , 'exp_end_date' , 'progress' , 'priority', '_assign' ]
+
+    const [status, setStatus] = useState("")
+    const [priority, setPriority] = useState("")
+    const filters = useMemo(() => {
+        const f: Filter[] = []
+        if (status) {
+            f.push(['status', '=', status])
+        } if (priority) {
+            f.push(['priority', '=', priority])
+        }
+        return f
+    }, [status, priority])
+
+    const { data, isLoading, error, mutate } = useFrappeGetDocList<Task>("Task", {
+        fields: ['name', 'subject', 'status', 'exp_start_date', 'exp_end_date', 'progress', 'priority', '_assign'],
+        filters: filters
     })
 
+    // const resetFelters = () => {
+    //     setStatus("")
+    //     setPriority("")
+    // }
 
-    isLoading?? <div>loading</div>
+    isLoading ?? <div>loading</div>
+    error ?? <div>{error}</div>
 
-    error?? <div>{error}</div>
     return (
         <>
-
             <div className="w-[90%] m-auto ">
                 <div className="flex justify-between items-center">
-
                     <h1 className="scroll-m-20 text-3xl font-bold tracking-tight text-balance text-center mt-5">
                         Tasks
                     </h1>
-
                 </div>
 
                 <div className="my-5 flex justify-between gap-4">
-
-
                     <div className="flex align-center items-center gap-5">
 
-                        {/* <Select
-                        //   onValueChange={setStatus}
-                        //   value={status}
+                        <Select
+                            onValueChange={setStatus}
+                            value={status}
                         >
                             <SelectTrigger className="w-[180px]">
-                                <SelectValue placeholder="Project Status" />
+                                <SelectValue placeholder="tasks Status" />
                             </SelectTrigger>
                             <SelectContent>
                                 <SelectItem> All </SelectItem>
                                 <SelectItem value="Open">Open</SelectItem>
+                                <SelectItem value="Working">Working</SelectItem>
+                                <SelectItem value="Pending Review">Pending Review</SelectItem>
+                                <SelectItem value="Overdue">Overdue</SelectItem>
+                                <SelectItem value="Template">Template</SelectItem>
                                 <SelectItem value="Completed">Completed</SelectItem>
                                 <SelectItem value="Cancelled">Cancelled</SelectItem>
                             </SelectContent>
                         </Select>
 
                         <Select
-                        //   onValueChange={setPriority}
-                        //   value={Priority}
+                            onValueChange={setPriority}
+                            value={priority}
                         >
                             <SelectTrigger className="w-[180px]">
                                 <SelectValue placeholder="Project Priority" />
                             </SelectTrigger>
                             <SelectContent>
-                                <SelectItem >All</SelectItem>
+                                <SelectItem> All </SelectItem>
+                                <SelectItem value="Urgent">Urgent</SelectItem>
                                 <SelectItem value="High">High</SelectItem>
                                 <SelectItem value="Medium">Medium</SelectItem>
                                 <SelectItem value="low">low</SelectItem>
                             </SelectContent>
-                        </Select> */}
+                        </Select>
+
+                        {/* reset filter button */}
+                        {/* {status !== "" || priority !== "" ?
+                            <Button disabled={status === "" && priority === ""} onClick={resetFelters}>reset</Button>
+                            :
+                            null
+                        } */}
 
                     </div>
 
                 </div>
 
                 <div>
-                    {data?.map((task)=> (<TaskRow task={task} key={task.name} mutate={mutate}/>))}
-                </div>
+                    {
+                        data && data.length > 0 ?
+                            (data?.map((task) => (<TaskRow task={task} key={task.name} mutate={mutate} />)))
 
+                            :
+                            (
+                                <div className="text-center">
+                                    <h1>
+                                        There is no {priority && status ?
+                                            status + " and " + priority
+                                            :
+                                            priority ? priority : status ? status : ""
+                                        }
+                                        {" "}
+                                        Tasks
+                                    </h1>
+                                </div>
+                            )
+                    }
+                </div>
 
             </div>
         </>

@@ -20,9 +20,12 @@ import { toast } from "sonner"
 import { NavLink } from "react-router-dom"
 import { getUserDefault } from "../../../lib/defaults"
 
+type props = {
+    onClose: VoidFunction
+    mutate: () => void
+}
 
-
-const CreateProjectButton = () => {
+const CreateProjectButton = ({ mutate }: props) => {
 
     const [open, setOpen] = useState(false)
 
@@ -45,7 +48,7 @@ const CreateProjectButton = () => {
                 </DialogHeader>
 
 
-                <ProjectForm onClose={()=>setOpen(false)}/>
+                <ProjectForm onClose={() => setOpen(false)} mutate={mutate} />
 
 
 
@@ -60,7 +63,7 @@ const CreateProjectButton = () => {
 export default CreateProjectButton
 
 
-const ProjectForm = ({onClose}:{onClose: VoidFunction}) => {
+const ProjectForm = ({ onClose, mutate }: props) => {
 
     const form = useForm<Project>({
         defaultValues: {
@@ -74,13 +77,14 @@ const ProjectForm = ({onClose}:{onClose: VoidFunction}) => {
 
     const handleSubmit = (data: Project) => {
         console.log(data);
-        
+
         createDoc("Project", data)
-        .then(()=>{
-            onClose()
-        }).then(()=>{
-            toast.success("Project created successfully")
-        })
+            .then(() => {
+                onClose()
+            }).then(() => {
+                toast.success("Project created successfully")
+                mutate()
+            })
 
         // console.log("submited");
     }
@@ -88,14 +92,12 @@ const ProjectForm = ({onClose}:{onClose: VoidFunction}) => {
     if (error) {
         console.log(error);
         return (
-            
-            <p>
-                {error._server_messages}<br></br>
-                try Again <br></br>
-                <CreateProjectButton />
-                
-                
-            </p>
+
+            <>
+                <h1 className="text-center mb-5">try Again </h1>
+                {error.exception}<br></br>
+
+            </>
 
         )
     }
