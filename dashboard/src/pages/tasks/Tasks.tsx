@@ -3,22 +3,37 @@ import TaskRow from "../../components/features/tasks/TaskRow"
 import type { Task } from "../../types/Projects/Task"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../../components/ui/select"
 import { useMemo, useState } from "react"
-import { Button } from "../../components/ui/button"
 
 
 const Tasks = () => {
 
     const [status, setStatus] = useState("")
     const [priority, setPriority] = useState("")
-    const filters = useMemo(() => {
-        const f: Filter[] = []
-        if (status) {
-            f.push(['status', '=', status])
-        } if (priority) {
-            f.push(['priority', '=', priority])
-        }
-        return f
-    }, [status, priority])
+
+    // ===========================================
+            //filtres  
+    const filters:Filter[] = []
+    if (status) {
+        filters.push(['status', '=', status])
+    }
+    else if (priority) {
+        filters.push(['priority', '=' , priority])
+        console.log(filters); 
+
+    }
+    // ================== or ========================= 
+
+    // const filters = useMemo(() => {
+    //     const f: Filter[] = []
+    //     if (status) {
+    //         f.push(['status', '=', status])
+    //     } if (priority) {
+    //         f.push(['priority', '=', priority])
+    //     }
+    //     return f
+    // }, [status, priority])
+    // ===========================================
+
 
     const { data, isLoading, error, mutate } = useFrappeGetDocList<Task>("Task", {
         fields: ['name', 'subject', 'status', 'exp_start_date', 'exp_end_date', 'progress', 'priority', '_assign'],
@@ -94,7 +109,11 @@ const Tasks = () => {
                 <div>
                     {
                         data && data.length > 0 ?
-                            (data?.map((task) => (<TaskRow task={task} key={task.name} mutate={mutate} />)))
+                            (
+                                data?.map((task) => (
+                                    <TaskRow task={task} key={task.name} mutate={mutate} />
+                                ))
+                            )
 
                             :
                             (

@@ -1,6 +1,7 @@
 import type { Task } from "../../../types/Projects/Task"
 import PrioritySelector from "./priority/PrioritySelector"
 import StatusSelector from "./status/StatusSelector"
+import UserAssignees from "./user_assignees/UserAssignees"
 
 type Props = {
   task: Pick<Task, 'name' | 'subject' | 'status' | 'exp_start_date' | 'exp_end_date' | 'progress' | 'priority' | '_assign'>,
@@ -39,7 +40,7 @@ const TaskRow = ({ task, mutate }: Props) => {
 
         <span className="text-xs text-muted-foreground font-light">
         </span>
-        {/* <PrioritySelector priority={task.priority} taskID={task.name} mutate={mutate} /> */}
+          <UserAssignees users={task._assign}/>
       </div>
 
     </div>

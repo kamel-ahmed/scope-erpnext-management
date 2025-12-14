@@ -15,6 +15,7 @@ const Projects = () => {
   const [Priority, setPriority] = useState("")
   const [search, setSearch] = useState("")
 
+
   const [pageLimitStart, setPageLimitStart] = useState(0)
 
   const filters = useMemo(() => {
@@ -65,7 +66,7 @@ const Projects = () => {
             Projects
           </h1>
 
-          <CreateProjectButton mutate={mutate}  onClose= {()=>{}}/>
+          <CreateProjectButton mutate={mutate} onClose={() => { }} />
 
 
 

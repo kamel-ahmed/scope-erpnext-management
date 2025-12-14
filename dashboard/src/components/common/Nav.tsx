@@ -1,4 +1,4 @@
-import { Link, NavLink, useNavigate } from "react-router-dom"
+import { Link, Meta, NavLink, useNavigate } from "react-router-dom"
 import { Button } from "../ui/button"
 import { useFrappeAuth } from "frappe-react-sdk"
 import { toast } from "sonner"
@@ -38,12 +38,14 @@ const Nav = () => {
                 <div className="flex items-center gap-5">
 
                     <NavLink to={"/user-profile"}>
-
                         <Avatar className="inline-block items-center">
                             <AvatarImage src="{data.user_image}" />
                             <AvatarFallback>{currentUser?.slice(0, 1)}</AvatarFallback>
                         </Avatar>
                     </NavLink>
+                    
+                    <a href="/apps">Apps</a>
+
                     <Button
                         className="bg-red-500 text-black hover:bg-red-700 cursor-pointer"
                         onClick={() => logout()
