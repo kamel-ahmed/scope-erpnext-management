@@ -1,4 +1,4 @@
-import { useFrappeGetDoc } from "frappe-react-sdk";
+import { useFrappeGetDoc, useFrappeUpdateDoc } from "frappe-react-sdk";
 import { Avatar, AvatarFallback, AvatarImage } from "../../../../components/ui/avatar"
 import NewAssign from "./NewAssign";
 import {
@@ -6,12 +6,15 @@ import {
     TooltipContent,
     TooltipTrigger,
 } from "../../../../components/ui/tooltip"
+// import type { Task } from "../../../../types/Projects/Task";
 
 type Props = {
     users?: string
+    taskID: string
+    mutate: ()=> void
 }
 
-const UserAssignees = ({ users }: Props) => {
+const UserAssignees = ({ users, taskID , mutate}: Props) => {
 
     const userIDs = JSON.parse(users || '[]')
 
@@ -23,7 +26,7 @@ const UserAssignees = ({ users }: Props) => {
                 )
                 )}
             </div>
-            {/* <NewAssign /> */}
+            <NewAssign taskID={taskID} mutate={mutate}/>
 
         </>
     )

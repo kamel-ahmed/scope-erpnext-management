@@ -3,6 +3,7 @@ import TaskRow from "../../components/features/tasks/TaskRow"
 import type { Task } from "../../types/Projects/Task"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../../components/ui/select"
 import { useMemo, useState } from "react"
+import ErrorAlert from "../../components/common/ErrorAlert"
 
 
 const Tasks = () => {
@@ -11,14 +12,14 @@ const Tasks = () => {
     const [priority, setPriority] = useState("")
 
     // ===========================================
-            //filtres  
-    const filters:Filter[] = []
+    //filtres  
+    const filters: Filter[] = []
     if (status) {
         filters.push(['status', '=', status])
     }
     else if (priority) {
-        filters.push(['priority', '=' , priority])
-        console.log(filters); 
+        filters.push(['priority', '=', priority])
+        console.log(filters);
 
     }
     // ================== or ========================= 
@@ -36,7 +37,7 @@ const Tasks = () => {
 
 
     const { data, isLoading, error, mutate } = useFrappeGetDocList<Task>("Task", {
-        fields: ['name', 'subject', 'status', 'exp_start_date', 'exp_end_date', 'progress', 'priority', '_assign'],
+        fields: ['name', 'subject', 'status', 'exp_start_date', 'exp_end_date', 'progress', 'priority', '_assign', 'description'],
         filters: filters
     })
 
@@ -46,7 +47,11 @@ const Tasks = () => {
     // }
 
     isLoading ?? <div>loading</div>
-    error ?? <div>{error}</div>
+    if (error) {
+        return <div className="h-[80vh] flex items-center justify-center">
+            <ErrorAlert message={error.message} exception={error.exception} />
+        </div>;
+    }
 
     return (
         <>

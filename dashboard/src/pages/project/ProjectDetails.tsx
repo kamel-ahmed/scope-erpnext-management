@@ -5,6 +5,7 @@ import { Card, CardDescription, CardTitle } from '../../components/ui/card';
 // import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "../../components/ui/table"
 import { Badge } from '../../components/ui/badge';
 import { BadgeCheckIcon, SignalHighIcon, SignalLowIcon, SignalMediumIcon } from 'lucide-react';
+import ErrorAlert from '../../components/common/ErrorAlert';
 
 const ProjectDetails = () => {
     const { id } = useParams()
@@ -21,7 +22,9 @@ const ProjectDetails = () => {
     }
 
     if (error) {
-        return <>{JSON.stringify(error)}</>;
+        return <div className="h-[80vh] flex items-center justify-center">
+            <ErrorAlert message={error.message} exception={error.exception} />
+        </div>;
     }
 
     return (
@@ -50,7 +53,7 @@ const ProjectDetails = () => {
                             <CardDescription>Status</CardDescription>
                             <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
                                 {
-                                    data.status === "Completed" ? <Badge  variant="secondary" className=" text-sm bg-blue-500 text-white dark:bg-blue-600">
+                                    data.status === "Completed" ? <Badge variant="secondary" className=" text-sm bg-blue-500 text-white dark:bg-blue-600">
                                         <BadgeCheckIcon />
                                         Completed
                                     </Badge>

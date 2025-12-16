@@ -13,12 +13,12 @@ const Layout = () => {
                 <div className="dark:bg-gray-800 flex">
 
                     <div>
-                        
+
                         <Sidebar />
                     </div>
                     <div className="w-[100%]">
                         <Nav />
-                        
+
                         <div className="w-[100%] ">
                             <Outlet />
                         </div>
@@ -26,7 +26,7 @@ const Layout = () => {
                     </div>
                 </div>
 
-                : 
+                :
                 <Login />
             }
 

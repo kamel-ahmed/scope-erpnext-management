@@ -19,6 +19,7 @@ import { useState } from "react"
 import { toast } from "sonner"
 import { NavLink } from "react-router-dom"
 import { getUserDefault } from "../../../lib/defaults"
+import ErrorAlert from "../../common/ErrorAlert"
 
 type props = {
     onClose: VoidFunction
@@ -93,11 +94,7 @@ const ProjectForm = ({ onClose, mutate }: props) => {
         console.log(error);
         return (
 
-            <>
-                <h1 className="text-center mb-5">try Again </h1>
-                {error.exception}<br></br>
-
-            </>
+            <ErrorAlert message={error.message} exception={error.exception}/>
 
         )
     }

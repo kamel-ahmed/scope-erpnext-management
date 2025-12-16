@@ -1,4 +1,4 @@
-import { useFrappeDocTypeEventListener, useFrappeGetDocList, type Filter } from "frappe-react-sdk"
+import {  useFrappeGetDocList, type Filter } from "frappe-react-sdk"
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow, } from "../../components/ui/table"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue, } from "../../components/ui/select"
 import { Link, NavLink } from "react-router-dom";
@@ -7,6 +7,8 @@ import { BadgeCheckIcon, SearchIcon, SignalHighIcon, SignalLowIcon, SignalMedium
 import { Badge } from "../../components/ui/badge";
 import Pagination from "../../components/common/pagination/Pagination";
 import CreateProjectButton from "../../components/features/projects/CreateProjectButton";
+import ErrorAlert from "../../components/common/ErrorAlert";
+import type { Project } from "../../types/Projects/Project";
 
 
 const Projects = () => {
@@ -30,9 +32,11 @@ const Projects = () => {
 
   }, [status, Priority])
 
+  // "frappe.exceptions.DataError: Field not permitted in query: "
 
-  const { data, error, mutate } = useFrappeGetDocList("Project", {
-    fields: ['*'],
+
+  const { data, error, mutate } = useFrappeGetDocList<Project>("Project", {
+    fields: ['name', 'project_name', 'status', 'expected_start_date', 'expected_end_date', 'priority', 'percent_complete'],
     filters: filters,
     limit: 10,
     limit_start: pageLimitStart,
@@ -52,7 +56,10 @@ const Projects = () => {
   //   return <div className="w-screen h-screen flex items-center justify-center"><Spinner className="size-8" /></div>;
   // }
   if (error) {
-    return <>{JSON.stringify(error)}</>;
+    // console.log(error);
+    return <div className="h-[80vh] flex items-center justify-center">
+      <ErrorAlert message={error.message}  exception={error.exception} />
+    </div>;
   }
 
 
@@ -141,7 +148,7 @@ const Projects = () => {
             <TableRow>
               {/* <TableHead className="text-center">num</TableHead> */}
               <TableHead className="w-[200px]">ID</TableHead>
-              <TableHead>Titel</TableHead>
+              <TableHead>Title</TableHead>
               <TableHead className="text-center">Status</TableHead>
               <TableHead className="text-center">expected_start_date</TableHead>
               <TableHead className="text-center">expected_end_date</TableHead>

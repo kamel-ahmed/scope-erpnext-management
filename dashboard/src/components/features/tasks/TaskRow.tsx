@@ -4,7 +4,7 @@ import StatusSelector from "./status/StatusSelector"
 import UserAssignees from "./user_assignees/UserAssignees"
 
 type Props = {
-  task: Pick<Task, 'name' | 'subject' | 'status' | 'exp_start_date' | 'exp_end_date' | 'progress' | 'priority' | '_assign'>,
+  task: Pick<Task, 'name' | 'subject' | 'status' | 'exp_start_date' | 'exp_end_date' | 'progress' | 'priority' | '_assign' | 'description'>,
   mutate: () => void
 }
 
@@ -31,6 +31,10 @@ const TaskRow = ({ task, mutate }: Props) => {
            <StatusSelector status={task.status} taskID={task.name} mutate={mutate} /> 
  
         </div> */}
+
+                          {/* description */}
+        {/* <p className="text-sm font-medium">{task.description}</p> */}
+        
         <p className="text-sm font-medium">{task.subject}</p>
 
       </div>
@@ -40,7 +44,7 @@ const TaskRow = ({ task, mutate }: Props) => {
 
         <span className="text-xs text-muted-foreground font-light">
         </span>
-          <UserAssignees users={task._assign}/>
+          <UserAssignees users={task._assign} taskID={task.name} mutate={mutate}/>
       </div>
 
     </div>

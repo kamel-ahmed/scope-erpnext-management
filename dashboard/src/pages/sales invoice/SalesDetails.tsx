@@ -3,6 +3,7 @@ import { useFrappeGetDoc } from 'frappe-react-sdk';
 import { Spinner } from '../../components/ui/spinner';
 import { Card, CardDescription, CardTitle } from '../../components/ui/card';
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "../../components/ui/table"
+import ErrorAlert from '../../components/common/ErrorAlert';
 
 const SalesDetails = () => {
 
@@ -20,7 +21,9 @@ const SalesDetails = () => {
     }
 
     if (error) {
-        return <>{JSON.stringify(error)}</>;
+        return <div className="h-[80vh] flex items-center justify-center">
+            <ErrorAlert message={error.message} exception={error.exception} />
+        </div>;
     }
 
     return (

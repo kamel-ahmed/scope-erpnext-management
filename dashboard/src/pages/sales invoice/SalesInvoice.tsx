@@ -6,6 +6,7 @@ import { useMemo, useState } from "react";
 import { SearchIcon } from "lucide-react";
 import { Badge } from "../../components/ui/badge";
 import Pagination from "../../components/common/pagination/Pagination";
+import ErrorAlert from "../../components/common/ErrorAlert";
 
 
 const SalesInvoice = () => {
@@ -39,7 +40,9 @@ const SalesInvoice = () => {
     }, [search, status, pageLimitStart])
 
     if (error) {
-        return <>{JSON.stringify(error)}</>;
+        return <div className="h-[80vh] flex items-center justify-center">
+            <ErrorAlert message={error.message} exception={error.exception} />
+        </div>;
     }
 
 
@@ -116,7 +119,7 @@ const SalesInvoice = () => {
 
                     {data && data.length > 0 ?
 
-                        (data?.map((invoice,idx) => (
+                        (data?.map((invoice, idx) => (
                             <TableBody key={invoice.name}>
                                 <TableRow>
                                     {/* <TableCell className="text-center font-bold">{idx}</TableCell> */}
