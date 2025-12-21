@@ -38,7 +38,7 @@ const Sidebar = () => {
                     </NavLink>
 
 
-                    <NavLink to="/tasks"
+                    <NavLink to="/task"
                         className={({ isActive }) =>
                             `block w-full ${isActive ? "dark:bg-gray-400 bg-sky-200" : ""}`
                         }

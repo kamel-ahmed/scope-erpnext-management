@@ -12,11 +12,11 @@ const Pagination = ({ doctype, filters, pageLimitStart, setPageLimitStart }: Pro
 
     const PAGE_LENGTH = 10
 
-    const { data } = useFrappeGetDocCount(doctype, filters) 
+    const { data } = useFrappeGetDocCount(doctype, filters)
 
-    // console.log(data);
 
     const totalPages = Math.ceil((data ?? 0) / PAGE_LENGTH)
+
 
     const currentPage = pageLimitStart / PAGE_LENGTH
 

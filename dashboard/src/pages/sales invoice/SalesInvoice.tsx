@@ -111,15 +111,15 @@ const SalesInvoice = () => {
                             <TableHead>Title</TableHead>
                             <TableHead >Status</TableHead>
                             <TableHead >Customer</TableHead>
-                            {/* <TableCell className="text-right">percent complete</TableCell> */}
                             <TableHead >Grand Tatal</TableHead>
+                            <TableCell className="text-right">percent complete</TableCell>
 
                         </TableRow>
                     </TableHeader>
 
                     {data && data.length > 0 ?
 
-                        (data?.map((invoice, idx) => (
+                        (data?.map((invoice) => (
                             <TableBody key={invoice.name}>
                                 <TableRow>
                                     {/* <TableCell className="text-center font-bold">{idx}</TableCell> */}
@@ -149,8 +149,8 @@ const SalesInvoice = () => {
                                         :
                                         <Badge > <SignalLowIcon /> Low</Badge>}</TableCell> */}
 
-                                    <TableCell className="text-right">{invoice.percent_complete} %</TableCell>
                                     <TableCell >{invoice.grand_total} {invoice.currency}</TableCell>
+                                    <TableCell className="text-right">{invoice.percent_complete? invoice.percent_complete : 0 } %</TableCell>
                                 </TableRow>
                             </TableBody>
                         )))

@@ -6,10 +6,11 @@ import { LogOut } from "lucide-react"
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar"
 import MoodToggle from "../theme_provider/MoodToggle"
 import { Spinner } from "../ui/spinner"
+import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover"
 
 
 const Nav = () => {
-    const { currentUser,isLoading, isValidating, logout } = useFrappeAuth()
+    const { currentUser, isLoading, isValidating, logout } = useFrappeAuth()
 
     const navigate = useNavigate()
 
@@ -28,7 +29,7 @@ const Nav = () => {
             <div className=" flex justify-between items-center px-5">
                 <div>
 
-                    <MoodToggle  />
+                    <MoodToggle />
 
                     <Link className=" p-2 mx-3 rounded-xl hover:text-red-400" to={"/"}>Dashboard</Link>
                     {/* <Link className=" p-2 mx-3 rounded-xl hover:text-red-400" to={"/project"}>Projects</Link>
@@ -37,14 +38,24 @@ const Nav = () => {
                 </div>
                 <div className="flex items-center gap-5">
 
-                    <NavLink to={"/user-profile"}>
-                        <Avatar className="inline-block items-center">
-                            <AvatarImage src="{data.user_image}" />
-                            <AvatarFallback>{currentUser?.slice(0, 1)}</AvatarFallback>
-                        </Avatar>
-                    </NavLink>
-                    
-                    <a href="/apps">Apps</a>
+                    <Popover>
+                        <PopoverTrigger>
+                            <Avatar className="inline-block items-center">
+                                <AvatarImage src="{data.user_image}" />
+                                <AvatarFallback>{currentUser?.slice(0, 1)}</AvatarFallback>
+                            </Avatar>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-30 px-1 py-3">
+                            <div className="w-[100%] p-2 hover:bg-gray-300 ">
+                                <NavLink to={"/user-profile"} > Profile </NavLink>
+
+                            </div>
+                            <div className="w-[100%] p-2 hover:bg-gray-300 ">
+                                <a href={"/apps"}> Apps </a>
+
+                            </div>
+                        </PopoverContent>
+                    </Popover>
 
                     <Button
                         className="bg-red-500 text-black hover:bg-red-700 cursor-pointer"

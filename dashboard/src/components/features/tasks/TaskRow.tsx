@@ -44,7 +44,7 @@ const TaskRow = ({ task, mutate }: Props) => {
 
         <span className="text-xs text-muted-foreground font-light">
         </span>
-          <UserAssignees users={task._assign} taskID={task.name} mutate={mutate}/>
+          {/* <UserAssignees users={task._assign} taskID={task.name} mutate={mutate}/> */}
       </div>
 
     </div>

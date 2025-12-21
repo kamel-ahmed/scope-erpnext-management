@@ -17,7 +17,7 @@ import LinkField from "../../common/FormFields/LinkField"
 import { useFrappeCreateDoc } from "frappe-react-sdk"
 import { useState } from "react"
 import { toast } from "sonner"
-import { NavLink } from "react-router-dom"
+import { Link, NavLink } from "react-router-dom"
 import { getUserDefault } from "../../../lib/defaults"
 import ErrorAlert from "../../common/ErrorAlert"
 
@@ -49,8 +49,9 @@ const CreateProjectButton = ({ mutate }: props) => {
                 </DialogHeader>
 
 
+                {/* ================================================= */}
                 <ProjectForm onClose={() => setOpen(false)} mutate={mutate} />
-
+                {/* ================================================= */}
 
 
 
@@ -85,6 +86,9 @@ const ProjectForm = ({ onClose, mutate }: props) => {
             }).then(() => {
                 toast.success("Project created successfully")
                 mutate()
+            }).catch((error) => {
+                console.log(error);
+
             })
 
         // console.log("submited");
@@ -94,7 +98,7 @@ const ProjectForm = ({ onClose, mutate }: props) => {
         console.log(error);
         return (
 
-            <ErrorAlert message={error.message} exception={error.exception}/>
+            <ErrorAlert message={error.message} exception={error.exception} />
 
         )
     }
@@ -105,7 +109,7 @@ const ProjectForm = ({ onClose, mutate }: props) => {
 
                 <form onSubmit={form.handleSubmit(handleSubmit)}>
 
-                    <div className="grid gap-10">
+                    <div className="grid gap-8">
 
 
                         {/* Project name field */}
@@ -163,11 +167,12 @@ const ProjectForm = ({ onClose, mutate }: props) => {
 
 
                     </div>
-                    <DialogFooter className="mt-5 gap-10 items-center">
-                        <Button variant="link" >
-                            <NavLink className="m-2" to={"/project/new"}>Edit full field</NavLink>
-                        </Button>
-                        <Button type="submit" disabled={loading}>{loading ? "saving..." : "save changeies"}</Button>
+                    <DialogFooter className="mt-10 gap-10 ">
+                        <div className="w-[100%] flex justify-between ">
+
+                            <Button variant="link" > <Link to={"/project/new"}>Edit full field</Link> </Button>
+                            <Button type="submit" disabled={loading}>{loading ? "saving..." : "save changeies"}</Button>
+                        </div>
                     </DialogFooter>
                 </form>
             </Form>

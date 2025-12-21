@@ -1,4 +1,4 @@
-import {  useFrappeGetDocList, type Filter } from "frappe-react-sdk"
+import { useFrappeGetDocList, type Filter } from "frappe-react-sdk"
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow, } from "../../components/ui/table"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue, } from "../../components/ui/select"
 import { Link, NavLink } from "react-router-dom";
@@ -58,7 +58,7 @@ const Projects = () => {
   if (error) {
     // console.log(error);
     return <div className="h-[80vh] flex items-center justify-center">
-      <ErrorAlert message={error.message}  exception={error.exception} />
+      <ErrorAlert message={error.message} exception={error.exception} />
     </div>;
   }
 
@@ -119,7 +119,7 @@ const Projects = () => {
 
             <SearchIcon size={18} className="align-center" />
             <input
-              className="border rounded pl-2 text-sm p-2 w-[250px]"
+              className="border rounded pl-2 text-sm p-2 max-w-[250px]"
               placeholder="search by ID or Title"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -181,9 +181,15 @@ const Projects = () => {
 
                   <TableCell className="text-center">{project.expected_start_date ? project.expected_start_date : "not selected"}</TableCell>
                   <TableCell className="text-center">{project.expected_end_date ? project.expected_end_date : "not selected"}</TableCell>
-                  <TableCell className="text-center">{project.priority === "High" ? <Badge variant="destructive"><SignalHighIcon /> high</Badge>
-                    :
-                    project.priority === "Medium" ? <Badge variant="secondary"><SignalMediumIcon /> Medium</Badge> : <Badge > <SignalLowIcon /> Low</Badge>}</TableCell>
+                  <TableCell className="text-center">
+                    {project.priority === "High" ?
+                      <Badge variant="destructive"><SignalHighIcon /> high</Badge>
+                      :
+                      project.priority === "Medium" ?
+                        <Badge variant="secondary"><SignalMediumIcon /> Medium</Badge>
+                        :
+                        <Badge > <SignalLowIcon /> Low</Badge>}
+                  </TableCell>
                   <TableCell className="text-right">{project.percent_complete} %</TableCell>
                 </TableRow>
               </TableBody>

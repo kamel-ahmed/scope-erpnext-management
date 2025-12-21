@@ -2,8 +2,10 @@ import { useFrappeGetDocList, type Filter } from "frappe-react-sdk"
 import TaskRow from "../../components/features/tasks/TaskRow"
 import type { Task } from "../../types/Projects/Task"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../../components/ui/select"
-import { useMemo, useState } from "react"
+import { useState } from "react"
 import ErrorAlert from "../../components/common/ErrorAlert"
+import CreateTaskButton from "../../components/features/tasks/CreateTaskButton"
+import { Button } from "../../components/ui/button"
 
 
 const Tasks = () => {
@@ -19,7 +21,7 @@ const Tasks = () => {
     }
     else if (priority) {
         filters.push(['priority', '=', priority])
-        console.log(filters);
+        // console.log(filters);
 
     }
     // ================== or ========================= 
@@ -46,11 +48,16 @@ const Tasks = () => {
     //     setPriority("")
     // }
 
-    isLoading ?? <div>loading</div>
+    if(isLoading){
+        <div>Loading....</div>
+    }
+
     if (error) {
-        return <div className="h-[80vh] flex items-center justify-center">
-            <ErrorAlert message={error.message} exception={error.exception} />
-        </div>;
+        return (
+            <div className="h-[80vh] flex items-center justify-center">
+                <ErrorAlert message={error.message} exception={error.exception} />
+            </div>
+        )
     }
 
     return (
@@ -59,6 +66,11 @@ const Tasks = () => {
                 <div className="flex justify-between items-center">
                     <h1 className="scroll-m-20 text-3xl font-bold tracking-tight text-balance text-center mt-5">
                         Tasks
+                    </h1>
+                    {/* New task button */}
+                    <h1>
+                        <CreateTaskButton mutate={mutate} onClose={() => { }} />
+                        
                     </h1>
                 </div>
 
