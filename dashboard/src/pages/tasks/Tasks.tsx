@@ -5,7 +5,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from ".
 import { useState } from "react"
 import ErrorAlert from "../../components/common/ErrorAlert"
 import CreateTaskButton from "../../components/features/tasks/CreateTaskButton"
-import { Button } from "../../components/ui/button"
+// import { Button } from "../../components/ui/button"
 
 
 const Tasks = () => {
@@ -39,7 +39,11 @@ const Tasks = () => {
 
 
     const { data, isLoading, error, mutate } = useFrappeGetDocList<Task>("Task", {
-        fields: ['name', 'subject', 'status', 'exp_start_date', 'exp_end_date', 'progress', 'priority', '_assign', 'description'],
+        fields: [
+            'name', 'subject', 'status', 'exp_start_date', 'exp_end_date', 'progress', 'priority',
+            '_assign', 'description', 'exp_start_date', 'exp_end_date', 'expected_time', 'is_milestone',
+            'is_group', 'is_template', 'issue'
+        ],
         filters: filters
     })
 
@@ -48,7 +52,7 @@ const Tasks = () => {
     //     setPriority("")
     // }
 
-    if(isLoading){
+    if (isLoading) {
         <div>Loading....</div>
     }
 
@@ -70,7 +74,7 @@ const Tasks = () => {
                     {/* New task button */}
                     <h1>
                         <CreateTaskButton mutate={mutate} onClose={() => { }} />
-                        
+
                     </h1>
                 </div>
 

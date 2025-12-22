@@ -36,10 +36,10 @@ const StatusSelector = ({ status, taskID, mutate }: Props) => {
     }
 
     return (
-        <div className="">
+        <div className="py-1 items-center shadow-xs/60 dark:shadow-cyan-500/100 dark:hover:bg-gray-400">
 
             <DropdownMenu>
-                <DropdownMenuTrigger className="flex items-center w-[130px] ">
+                <DropdownMenuTrigger className="flex items-center w-[135px] ">
                     <StatusIcon status={status} />
                     <p className="text-sm" >{status}</p>
                 </DropdownMenuTrigger>

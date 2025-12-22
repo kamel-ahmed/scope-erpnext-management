@@ -33,9 +33,9 @@ const PrioritySelector = ({ priority, taskID, mutate }: Props) => {
     }
 
     return (
-        <div className=''>
+        <div className='px-2 items-center shadow-xs/60 dark:shadow-cyan-500/100 dark:hover:bg-gray-400'>
             <DropdownMenu>
-                <DropdownMenuTrigger>
+                <DropdownMenuTrigger className='  '>
                     <PriorityIcon priority={priority} />
                 </DropdownMenuTrigger>
 

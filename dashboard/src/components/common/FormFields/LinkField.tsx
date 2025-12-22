@@ -39,9 +39,9 @@ const LinkField = ({ value, onChange, doctype }: Props) => {
                     variant="outline"
                     role="combobox"
                     aria-expanded={open}
-                    className="justify-between"
+                    className="justify-between text-gray-600"
                 >
-                    {value ? value : `select ${doctype}`}
+                    {value ? value  : `select ${doctype}`}
                     <ChevronsUpDown className="opacity-50" />
                 </Button>
             </PopoverTrigger>

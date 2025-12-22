@@ -10,7 +10,7 @@ import {
     DialogHeader,
     DialogTitle,
     DialogTrigger,
-} from "../../..//components/ui/dialog"
+} from "../../../components/ui/dialog"
 import { useForm } from "react-hook-form"
 import { Link } from "react-router-dom"
 
@@ -70,7 +70,12 @@ export default CreateTaskButton
 
 const TaskForm = ({ onClose, mutate }: props) => {
 
-    const form = useForm<Task>()
+    const form = useForm<Task>({
+        defaultValues:{
+            project: "",
+            subject: ""
+        }
+    })
 
     const { createDoc, error } = useFrappeCreateDoc()
 
@@ -79,6 +84,7 @@ const TaskForm = ({ onClose, mutate }: props) => {
             .then(() => {
                 onClose()
             }).then(() => {
+                console.log(data);
                 toast.success("Task created successfully")
                 mutate()
             }).catch((error) => {
