@@ -9,7 +9,7 @@ import Pagination from "../../components/common/pagination/Pagination";
 import CreateProjectButton from "../../components/features/projects/CreateProjectButton";
 import ErrorAlert from "../../components/common/ErrorAlert";
 import type { Project } from "../../types/Projects/Project";
-
+import { useDebounce } from "use-debounce"
 
 const Projects = () => {
 
@@ -17,6 +17,7 @@ const Projects = () => {
   const [Priority, setPriority] = useState("")
   const [search, setSearch] = useState("")
 
+  const [debounce] = useDebounce(search, 1000)
 
   const [pageLimitStart, setPageLimitStart] = useState(0)
 
@@ -41,12 +42,11 @@ const Projects = () => {
     limit: 10,
     limit_start: pageLimitStart,
 
-
-    orFilters: search ? [
-      ["name", "like", `%${search}%`],
-      ["project_name", "like", `%${search}%`]
+    orFilters: debounce ? [
+      ["name", "like", `%${debounce}%`],
+      ["project_name", "like", `%${debounce}%`]
     ] : [],
-  }, [search, status, Priority, pageLimitStart])
+  }, [debounce, status, Priority, pageLimitStart])
 
 
   // if (isLoading) {
@@ -56,8 +56,7 @@ const Projects = () => {
   //   return <div className="w-screen h-screen flex items-center justify-center"><Spinner className="size-8" /></div>;
   // }
   if (error) {
-    // console.log(error);
-    return <div className="h-[80vh] flex items-center justify-center">
+    return <div className="h-[80vh] w-[100%] flex justify-center">
       <ErrorAlert message={error.message} exception={error.exception} />
     </div>;
   }
@@ -127,7 +126,7 @@ const Projects = () => {
           </div>
 
           <div>
-
+            
             <Pagination
               doctype="Project"
               pageLimitStart={pageLimitStart}

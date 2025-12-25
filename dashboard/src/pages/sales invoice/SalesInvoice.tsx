@@ -7,12 +7,15 @@ import { SearchIcon } from "lucide-react";
 import { Badge } from "../../components/ui/badge";
 import Pagination from "../../components/common/pagination/Pagination";
 import ErrorAlert from "../../components/common/ErrorAlert";
+import { useDebounce } from "use-debounce";
 
 
 const SalesInvoice = () => {
 
     const [status, setStatus] = useState("")
     const [search, setSearch] = useState("")
+    const [debounce] = useDebounce(search, 1500)
+
 
     const [pageLimitStart, setPageLimitStart] = useState(0)
 
@@ -33,11 +36,11 @@ const SalesInvoice = () => {
         limit_start: pageLimitStart,
 
 
-        orFilters: search ? [
-            ["name", "like", `%${search}%`],
-            ["title", "like", `%${search}%`]
+        orFilters: debounce ? [
+            ["name", "like", `%${debounce}%`],
+            ["title", "like", `%${debounce}%`]
         ] : [],
-    }, [search, status, pageLimitStart])
+    }, [debounce, status, pageLimitStart])
 
     if (error) {
         return <div className="h-[80vh] flex items-center justify-center">
@@ -150,7 +153,7 @@ const SalesInvoice = () => {
                                         <Badge > <SignalLowIcon /> Low</Badge>}</TableCell> */}
 
                                     <TableCell >{invoice.grand_total} {invoice.currency}</TableCell>
-                                    <TableCell className="text-right">{invoice.percent_complete? invoice.percent_complete : 0 } %</TableCell>
+                                    <TableCell className="text-right">{invoice.percent_complete ? invoice.percent_complete : 0} %</TableCell>
                                 </TableRow>
                             </TableBody>
                         )))

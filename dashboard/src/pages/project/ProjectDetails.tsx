@@ -6,6 +6,7 @@ import { Card, CardDescription, CardTitle } from '../../components/ui/card';
 import { Badge } from '../../components/ui/badge';
 import { BadgeCheckIcon, SignalHighIcon, SignalLowIcon, SignalMediumIcon } from 'lucide-react';
 import ErrorAlert from '../../components/common/ErrorAlert';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../../components/ui/accordion';
 
 const ProjectDetails = () => {
     const { id } = useParams()
@@ -29,10 +30,10 @@ const ProjectDetails = () => {
 
     return (
         <>
-            <main className='mt-5'>
+            <main className='px-20 mt-5'>
 
                 <h1 className='text-center text-4xl font-bold mb-10' >project details</h1>
-                <div className='flex flex-wrap justify-evenly  gap-2'>
+                <div className='flex flex-wrap justify-between gap-2 mb-5'>
 
                     <div className='w-[45%] max-w-1/2 '>
                         <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
@@ -43,7 +44,7 @@ const ProjectDetails = () => {
                         </Card>
 
                         <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
-                            <CardDescription className='pl--5'>project Title</CardDescription>
+                            <CardDescription className='pl--5'>project Title  <span className='text-red-800 font-bold'> *</span></CardDescription>
                             <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
                                 {data.project_name}
                             </CardTitle>
@@ -67,6 +68,20 @@ const ProjectDetails = () => {
                             <CardDescription>IsActive?</CardDescription>
                             <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
                                 {data.is_active}
+                            </CardTitle>
+                        </Card>
+
+                        <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
+                            <CardDescription>percent complete method</CardDescription>
+                            <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
+                                {data.percent_complete_method}
+                            </CardTitle>
+                        </Card>
+
+                        <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
+                            <CardDescription>Completed %</CardDescription>
+                            <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
+                                {data.percent_complete} %
                             </CardTitle>
                         </Card>
 
@@ -119,49 +134,154 @@ const ProjectDetails = () => {
                         </Card>
                     </div>
 
+                </div>
 
-                    <div className='w-[45%] max-w-1/2  min-w-30'>
-                        <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
+                <div>
+                    <Accordion
+                        type="multiple"
+                        className="w-full border-y-4 p-2"
+                    // defaultValue="item-1"
+                    >
 
-                            <CardDescription>Customer Name</CardDescription>
-                            <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
-                                demo
-                            </CardTitle>
+                        <AccordionItem value="item-1">
+                            <AccordionTrigger className='text-lg'>Customer Details</AccordionTrigger>
+                            <AccordionContent className="flex flex-wrap justify-between gap-4 text-balance">
 
+                                <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
 
-                        </Card>
-
-                        <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
-
-                            <CardDescription className='pl--5'>Company Name</CardDescription>
-                            <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
-                                demo
-                            </CardTitle>
-
-
-                        </Card>
-
-                        <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
-
-                            <CardDescription>Customer Name</CardDescription>
-                            <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
-                                demo
-                            </CardTitle>
+                                    <CardDescription>Customer name</CardDescription>
+                                    <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
+                                        {data.customer_name || "Not assigned"}
+                                    </CardTitle>
 
 
-                        </Card>
+                                </Card>
 
-                        <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
+                                <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
 
-                            <CardDescription>Customer Name</CardDescription>
-                            <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
-                                demo
-                            </CardTitle>
+                                    <CardDescription className='pl--5'>Sales Order</CardDescription>
+                                    <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
+                                        {data.sales_order || "Not assigned"}
+                                        {/* {data.posting_time.split(".")[0]} */}
+                                    </CardTitle>
 
 
-                        </Card>
-                    </div>
+                                </Card>
 
+
+                            </AccordionContent>
+                        </AccordionItem>
+
+                        <AccordionItem value="item-2">
+                            <AccordionTrigger className='text-lg'>Notes</AccordionTrigger>
+                            <AccordionContent className="flex flex-wrap justify-between gap-4 text-balance">
+                                <Card className="dark:bg-gray-700 p-2 w-[100%] h-[200px] mb-2 gap-2">
+
+                                    <CardDescription>Notes</CardDescription>
+                                    <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
+                                        {data.notes || "Empty Notes"}
+                                    </CardTitle>
+
+
+                                </Card>
+
+
+                            </AccordionContent>
+                        </AccordionItem>
+
+                        <AccordionItem value="item-3">
+                            <AccordionTrigger className='text-lg'>Costing and Billing</AccordionTrigger>
+                            <AccordionContent className="flex flex-wrap justify-between gap-4 text-balance">
+
+                                <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
+
+                                    <CardDescription>Estimated Cost</CardDescription>
+                                    <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
+                                        {data.estimated_costing || "0.00"}
+                                    </CardTitle>
+
+
+                                </Card>
+
+                                <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
+
+                                    <CardDescription className='pl--5'>Total Sales Amount (via Sales Order)</CardDescription>
+                                    <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
+                                        {data.total_sales_amount || "0.00 ر س "}
+                                    </CardTitle>
+
+                                </Card>
+
+                                <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
+
+                                    <CardDescription className='pl--5'>Total Costing Amount (via Timesheet)</CardDescription>
+                                    <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
+                                        {data.total_costing_amount || "0.00 ر س "}
+                                    </CardTitle>
+
+                                </Card>
+
+                                <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
+
+                                    <CardDescription className='pl--5'>Total Billable Amount (via Timesheet)</CardDescription>
+                                    <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
+                                        {data.total_billable_amount || "0.00 ر س "}
+                                    </CardTitle>
+
+                                </Card>
+
+                                <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
+
+                                    <CardDescription className='pl--5'>Total Purchase Cost (via Purchase Invoice)</CardDescription>
+                                    <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
+                                        {data.total_purchase_cost || "0.00 ر س "}
+                                    </CardTitle>
+
+                                </Card>
+
+                                <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
+
+                                    <CardDescription className='pl--5'>Total Billed Amount (via Sales Invoice)</CardDescription>
+                                    <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
+                                        {data.total_billed_amount || "0.00 ر س "}
+                                    </CardTitle>
+
+                                </Card>
+
+                                <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
+
+                                    <CardDescription className='pl--5'>Company <span className='text-red-800 font-bold'> *</span></CardDescription>
+                                    <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
+                                        {data.company || ""}
+                                    </CardTitle>
+
+                                </Card>
+
+                                <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
+
+                                    <CardDescription className='pl--5'>Total Consumed Material Cost (via Stock Entry)</CardDescription>
+                                    <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
+                                        {data.total_consumed_material_cost || "0.00 ر س "}
+                                    </CardTitle>
+
+                                </Card>
+
+                                <Card className="dark:bg-gray-700 p-2 min-w-xs mb-2 gap-2">
+
+                                    <CardDescription className='pl--5'>Default Cost Center</CardDescription>
+                                    <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
+                                        {data.cost_center || "0.00 ر س "}
+                                    </CardTitle>
+
+                                </Card>
+
+
+
+                            </AccordionContent>
+                        </AccordionItem>
+
+
+                    </Accordion>
                 </div>
 
             </main>

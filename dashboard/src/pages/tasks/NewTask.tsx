@@ -65,7 +65,7 @@ const NewTask = () => {
 
                     <div className='flex justify-between mt-5'>
 
-                        <h1 className='text-2xl font-bold italic'>Create new project</h1>
+                        <h1 className='text-2xl font-bold italic'>Create new Task</h1>
                         <Button type="submit" >Save</Button>
                     </div>
 

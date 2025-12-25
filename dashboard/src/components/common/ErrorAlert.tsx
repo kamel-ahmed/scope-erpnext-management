@@ -8,11 +8,11 @@ type Props = {
 
 const ErrorAlert = ({ message  , exception }: Props) => {
     return (
-        <div >
+        <div className=" w-[100%]  gap-4">
             <Alert variant="destructive" >
                 <Terminal />
-                <AlertTitle>ERROR MESSAGE</AlertTitle>
-                <AlertDescription>
+                <AlertTitle className='text-xl mb-5'>ERROR MESSAGE</AlertTitle>
+                <AlertDescription className='text-lg'>
                     {message} <br></br>
                     {exception}
                 </AlertDescription>

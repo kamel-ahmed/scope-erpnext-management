@@ -1,8 +1,8 @@
-import { Circle, CircleCheck } from "lucide-react"
-import type { Task } from "../../../types/Projects/Task"
-import PrioritySelector from "./priority/PrioritySelector"
-import StatusSelector from "./status/StatusSelector"
-import UserAssignees from "./user_assignees/UserAssignees"
+// import { Circle, CircleCheck } from "lucide-react"
+import type { Task } from "../../types/Projects/Task"
+import PrioritySelector from "../../components/features/tasks/priority/PrioritySelector"
+import StatusSelector from "../../components/features/tasks/status/StatusSelector"
+import UserAssignees from "../../components/features/tasks/user_assignees/UserAssignees"
 
 type Props = {
   task: Pick<Task, 'name' | 'subject' | 'status' | 'exp_start_date' | 'exp_end_date' | 'progress' | 'priority' | '_assign' | 'description' | 'expected_time' | 'is_milestone'>,
@@ -34,10 +34,10 @@ const TaskRow = ({ task, mutate }: Props) => {
         
         <p className="text-sm font-small w-[200px]">{task.subject}</p>
         <p className="text-sm font-small w-[100px]">{task.is_milestone === 1 ? "Milestone" : "Not Milestone"  }</p>
-        <p className="text-sm font-small w-[50px]">{task.expected_time}</p>
+        {/* <p className="text-sm font-small w-[50px]">{task.expected_time}</p> */}
         {/* <p className="text-sm font-small w-[100px]">{task.exp_start_date ? task.exp_start_date : "Not Selected"}</p> */}
         {/* <p className="text-sm font-small w-[100px]">{task.exp_end_date ? task.exp_end_date : "Not Selected"}</p> */}
-        <p className="text-sm font-xs w-[200px]">{task.description}</p>
+        {/* <p className="text-sm font-xs w-[200px]">{task.description}</p> */}
 
       </div>
 
@@ -46,7 +46,7 @@ const TaskRow = ({ task, mutate }: Props) => {
 
         <span className="text-xs text-muted-foreground font-light">
         </span>
-          {/* <UserAssignees users={task._assign} taskID={task.name} mutate={mutate}/> */}
+          <UserAssignees users={task._assign} taskID={task.name} mutate={mutate}/>
       </div>
 
     </div>

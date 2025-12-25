@@ -12,6 +12,7 @@ import Profile from './pages/user profile/Profile.tsx';
 import ProjectDetails from './pages/project/ProjectDetails.tsx';
 import Tasks from './pages/tasks/Tasks.tsx';
 import NewTask from './pages/tasks/NewTask.tsx';
+import NewProject from './pages/project/NewProject.tsx';
 // import NewProject from './pages/project/NewProject.tsx';
 
 const router = createBrowserRouter([
@@ -28,10 +29,10 @@ const router = createBrowserRouter([
         path: "/project",
         element: <Projects />,
       },
-      // {
-      //   path: "/project/new",
-      //   element: <NewProject />,
-      // },
+      {
+        path: "/project/new",
+        element: <NewProject />,
+      },
       {
         path: "/project/:id",
         element: <ProjectDetails />,

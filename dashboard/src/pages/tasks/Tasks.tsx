@@ -1,5 +1,5 @@
 import { useFrappeGetDocList, type Filter } from "frappe-react-sdk"
-import TaskRow from "../../components/features/tasks/TaskRow"
+import TaskRow from "./TaskRow"
 import type { Task } from "../../types/Projects/Task"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../../components/ui/select"
 import { useState } from "react"
