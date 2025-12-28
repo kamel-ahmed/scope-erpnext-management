@@ -74,13 +74,11 @@ const Projects = () => {
 
           <CreateProjectButton mutate={mutate} onClose={() => { }} />
 
-
-
         </div>
 
         <div className="my-5 flex justify-between gap-4">
 
-
+          {/* search and select filters */}
           <div className="flex align-center items-center gap-5">
 
             <Select
@@ -114,8 +112,6 @@ const Projects = () => {
             </Select>
 
 
-
-
             <SearchIcon size={18} className="align-center" />
             <input
               className="border rounded pl-2 text-sm p-2 max-w-[250px]"
@@ -125,8 +121,9 @@ const Projects = () => {
             />
           </div>
 
+          {/* pagination */}
           <div>
-            
+
             <Pagination
               doctype="Project"
               pageLimitStart={pageLimitStart}

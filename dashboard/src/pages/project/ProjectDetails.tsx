@@ -13,7 +13,7 @@ const ProjectDetails = () => {
 
     const { data, isLoading, isValidating, error } = useFrappeGetDoc("Project", `${id}`)
     // console.log(id);
-    // console.log(data);
+    console.log(data);
 
     if (isLoading) {
         return <div className="w-screen h-screen flex items-center justify-center">Loading...</div>;
@@ -151,7 +151,7 @@ const ProjectDetails = () => {
 
                                     <CardDescription>Customer name</CardDescription>
                                     <CardTitle className="ml-5 font-semibold tabular-nums @[250px]/card:text-3xl">
-                                        {data.customer_name || "Not assigned"}
+                                        {data.customer || "Not assigned"}
                                     </CardTitle>
 
 

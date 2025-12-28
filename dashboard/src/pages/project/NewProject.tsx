@@ -38,7 +38,10 @@ const NewProject = () => {
             toast.success("project created ")
             Navigate("/project")
         }).catch((err) => {
-            return toast.error(err.exc_type)
+            return toast.error(err.exception,{
+                position: "top-center",
+                
+            })
         })
 
     }

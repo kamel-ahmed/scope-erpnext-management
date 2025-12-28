@@ -131,7 +131,7 @@ const Tasks = () => {
                     {
                         data && data.length > 0 ?
                             (
-                                data?.map((task) => (
+                                data?.reverse().map((task) => (
                                     <TaskRow task={task} key={task.name} mutate={mutate} />
                                 ))
                             )
