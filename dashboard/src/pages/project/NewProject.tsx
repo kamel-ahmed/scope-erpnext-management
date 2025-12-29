@@ -1,6 +1,6 @@
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '../../components/ui/form'
 import { Input } from '../../components/ui/input'
-import { useForm } from 'react-hook-form'
+import { useFieldArray, useForm, useFormContext } from 'react-hook-form'
 import type { Project } from '../../types/Projects/Project'
 import LinkField from '../../components/common/FormFields/LinkField'
 import { useFrappeCreateDoc } from 'frappe-react-sdk'
@@ -11,6 +11,10 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '..
 import { Textarea } from '../../components/ui/textarea'
 import { toast } from 'sonner'
 import { useNavigate } from 'react-router-dom'
+import { PlusCircle, Trash, User } from 'lucide-react'
+import { Table, TableHead, TableRow } from '../../components/ui/table'
+import { Checkbox } from '../../components/ui/checkbox'
+import { Label } from '../../components/ui/label'
 
 
 const NewProject = () => {
@@ -22,7 +26,8 @@ const NewProject = () => {
             project_name: "",
             status: "Open",
             project_template: "",
-            company: getUserDefault('company')
+            company: getUserDefault('company'),
+            users: []
         }
     })
 
@@ -34,13 +39,13 @@ const NewProject = () => {
 
         createDoc("Project", {
             ...data
-        }).then(()=>{
+        }).then(() => {
             toast.success("project created ")
             Navigate("/project")
         }).catch((err) => {
-            return toast.error(err.exception,{
+            return toast.error(err.exception, {
                 position: "top-center",
-                
+
             })
         })
 
@@ -292,6 +297,7 @@ const NewProject = () => {
                             // defaultValue="item-1"
                             >
 
+                                {/* Customer Details */}
                                 <AccordionItem value="item-1">
                                     <AccordionTrigger className='text-lg'>Customer Details</AccordionTrigger>
                                     <AccordionContent className="flex flex-wrap justify-between gap-4 text-balance">
@@ -334,7 +340,20 @@ const NewProject = () => {
                                     </AccordionContent>
                                 </AccordionItem>
 
+                                {/* Append Users To Project */}
                                 <AccordionItem value="item-2">
+                                    <AccordionTrigger className='text-lg'>Users</AccordionTrigger>
+                                    <AccordionContent className="flex flex-wrap justify-between gap-4 text-balance">
+
+                                        {/* Customer field */}
+                                        <ProjectUserField />
+
+
+                                    </AccordionContent>
+                                </AccordionItem>
+
+                                {/* Notes */}
+                                <AccordionItem value="item-3">
                                     <AccordionTrigger className='text-lg'>Notes</AccordionTrigger>
                                     <AccordionContent className="flex flex-wrap justify-between gap-4 text-balance">
 
@@ -359,7 +378,8 @@ const NewProject = () => {
                                     </AccordionContent>
                                 </AccordionItem>
 
-                                <AccordionItem value="item-3">
+                                {/* Costing and Billing */}
+                                <AccordionItem value="item-4">
                                     <AccordionTrigger className='text-lg'>Costing and Billing</AccordionTrigger>
                                     <AccordionContent className="flex flex-wrap justify-between gap-4 text-balance">
 
@@ -427,3 +447,54 @@ const NewProject = () => {
 }
 
 export default NewProject
+
+
+const ProjectUserField = () => {
+
+    const form = useFormContext()
+
+    const { fields, append, remove, prepend } = useFieldArray({
+        name: "users"
+    })
+
+    return <div className='text-start w-[100%]'>
+        <Button onClick={() => append({ user: '', welcome_email_sent: 1 })} type='button' className='mb-2'><PlusCircle /></Button>
+
+
+        {fields.map((row, index) => (
+
+
+            <div key={row.id} className='flex gap-5 mb-2 w-full'>
+                <FormField
+                    control={form.control}
+                    name={`users.${index}.user`}
+                    rules={{ required: 'user is required' }}
+                    render={({ field }) => (
+                        <FormItem className='w-[100%]'>
+                            <LinkField doctype="User" value={field.value} onChange={field.onChange} />
+                            <FormMessage />
+                        </FormItem>
+                    )}
+                />
+
+                <FormField
+                    control={form.control}
+                    name={`users.${index}.welcome_email_sent`}
+
+                    render={({ field }) => (
+                        <FormItem className='w-[100%]'>
+                            <Label>welcome_email_sent</Label>
+                            <Checkbox checked={field.value} onCheckedChange={field.onChange} />
+                            <FormMessage />
+                        </FormItem>
+                    )}
+                />
+
+                <Button onClick={() => remove(index)} variant="destructive" type='button'><Trash /></Button>
+            </div>
+        )
+        )}
+    </div>
+
+
+}

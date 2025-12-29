@@ -4,7 +4,7 @@ import { Spinner } from '../../components/ui/spinner';
 import { Card, CardDescription, CardTitle } from '../../components/ui/card';
 // import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "../../components/ui/table"
 import { Badge } from '../../components/ui/badge';
-import { BadgeCheckIcon, SignalHighIcon, SignalLowIcon, SignalMediumIcon } from 'lucide-react';
+import { BadgeCheckIcon, CheckCircle, Circle, SignalHighIcon, SignalLowIcon, SignalMediumIcon } from 'lucide-react';
 import ErrorAlert from '../../components/common/ErrorAlert';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../../components/ui/accordion';
 
@@ -13,7 +13,7 @@ const ProjectDetails = () => {
 
     const { data, isLoading, isValidating, error } = useFrappeGetDoc("Project", `${id}`)
     // console.log(id);
-    console.log(data);
+    console.log(data?.users);
 
     if (isLoading) {
         return <div className="w-screen h-screen flex items-center justify-center">Loading...</div>;
@@ -172,7 +172,50 @@ const ProjectDetails = () => {
                             </AccordionContent>
                         </AccordionItem>
 
-                        <AccordionItem value="item-2">
+                        {data?.users.length >= 1 ?
+                            <AccordionItem value="item-2">
+                                <AccordionTrigger className='text-lg'> Users</AccordionTrigger>
+
+                                <AccordionContent>
+
+                                    {data?.users.map((everyUser: any) => (
+                                        <div className='flex gap-3'>
+
+                                            <Card className="dark:bg-gray-700 p-2 mb-2 gap-2">
+                                                <CardDescription>Email</CardDescription>
+                                                <CardTitle className="ml-5 mr-5 font-semibold tabular-nums @[250px]/card:text-3xl">
+                                                    {everyUser.user}
+                                                </CardTitle>
+                                            </Card>
+
+                                            <Card className="dark:bg-gray-700 p-2  mb-2 gap-2">
+                                                <CardDescription>Full Name</CardDescription>
+                                                <CardTitle className="ml-5  mr-5 font-semibold tabular-nums @[250px]/card:text-3xl">
+                                                    {everyUser.full_name}
+                                                </CardTitle>
+                                            </Card>
+
+                                            <Card className="dark:bg-gray-700 p-2 mb-2 gap-2">
+                                                <CardDescription>Welcome Email Sent</CardDescription>
+                                                <CardTitle className="text-center">
+                                                    {everyUser.welcome_email_sent === 1 ?  <>{everyUser.welcome_email_sent} <CheckCircle /> </>   : <Circle /> }
+                                                </CardTitle>
+                                            </Card>
+                                        </div>
+                                    ))}
+
+
+
+
+                                </AccordionContent>
+                            </AccordionItem>
+                            :
+                            null
+                        }
+
+
+
+                        <AccordionItem value="item-3">
                             <AccordionTrigger className='text-lg'>Notes</AccordionTrigger>
                             <AccordionContent className="flex flex-wrap justify-between gap-4 text-balance">
                                 <Card className="dark:bg-gray-700 p-2 w-[100%] h-[200px] mb-2 gap-2">
@@ -189,7 +232,7 @@ const ProjectDetails = () => {
                             </AccordionContent>
                         </AccordionItem>
 
-                        <AccordionItem value="item-3">
+                        <AccordionItem value="item-4">
                             <AccordionTrigger className='text-lg'>Costing and Billing</AccordionTrigger>
                             <AccordionContent className="flex flex-wrap justify-between gap-4 text-balance">
 

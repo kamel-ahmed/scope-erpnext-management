@@ -26,7 +26,7 @@ const Login = () => {
             username: userName,
             password: password,
         }).then(() => {
-            toast.success("you loged in sussesfully")
+            toast.success("you logged in successfully")
             const redirectPath = "/apps"
             window.location.href = redirectPath
         }).catch((error) => {

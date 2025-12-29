@@ -33,7 +33,6 @@ const Projects = () => {
 
   }, [status, Priority])
 
-  // "frappe.exceptions.DataError: Field not permitted in query: "
 
 
   const { data, error, mutate } = useFrappeGetDocList<Project>("Project", {
