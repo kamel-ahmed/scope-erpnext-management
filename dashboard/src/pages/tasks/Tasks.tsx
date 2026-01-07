@@ -5,6 +5,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from ".
 import { useState } from "react"
 import ErrorAlert from "../../components/common/ErrorAlert"
 import CreateTaskButton from "../../components/features/tasks/CreateTaskButton"
+import { useDebounce } from "use-debounce"
+import { SearchIcon } from "lucide-react"
 // import { Button } from "../../components/ui/button"
 
 
@@ -12,6 +14,8 @@ const Tasks = () => {
 
     const [status, setStatus] = useState("")
     const [priority, setPriority] = useState("")
+    const [search, setSearch] = useState("")
+    const [debounce] = useDebounce(search, 1000)
 
     // ===========================================
     //filtres  
@@ -22,8 +26,8 @@ const Tasks = () => {
     else if (priority) {
         filters.push(['priority', '=', priority])
         // console.log(filters);
-
     }
+
     // ================== or ========================= 
 
     // const filters = useMemo(() => {
@@ -44,8 +48,13 @@ const Tasks = () => {
             '_assign', 'description', 'exp_start_date', 'exp_end_date', 'expected_time', 'is_milestone',
             'is_group', 'is_template', 'issue'
         ],
-        filters: filters
-    })
+        filters: filters,
+
+        orFilters: debounce ? [
+            ["name", "like", `%${debounce}%`],
+            ["subject", "like", `%${debounce}%`]
+        ] : []
+    },[debounce])
 
     // const resetFelters = () => {
     //     setStatus("")
@@ -123,6 +132,13 @@ const Tasks = () => {
                             null
                         } */}
 
+                        <SearchIcon size={18} className="align-center" />
+                        <input
+                            className="border rounded pl-2 text-sm p-2 w-[250px]"
+                            placeholder="search by ID or Title"
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                        />
                     </div>
 
                 </div>

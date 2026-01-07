@@ -14,7 +14,7 @@ const SalesInvoice = () => {
 
     const [status, setStatus] = useState("")
     const [search, setSearch] = useState("")
-    const [debounce] = useDebounce(search, 1500)
+    const [debounce] = useDebounce(search, 1000)
 
 
     const [pageLimitStart, setPageLimitStart] = useState(0)
@@ -28,7 +28,7 @@ const SalesInvoice = () => {
 
     }, [status])
 
-
+ 
     const { data, error } = useFrappeGetDocList("Sales Invoice", {
         fields: ['*'],
         filters: filters,

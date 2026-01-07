@@ -12,8 +12,7 @@ const ProjectDetails = () => {
     const { id } = useParams()
 
     const { data, isLoading, isValidating, error } = useFrappeGetDoc("Project", `${id}`)
-    // console.log(id);
-    console.log(data?.users);
+
 
     if (isLoading) {
         return <div className="w-screen h-screen flex items-center justify-center">Loading...</div>;

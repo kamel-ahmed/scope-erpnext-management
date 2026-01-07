@@ -1,6 +1,6 @@
-import { Link, Meta, NavLink, useNavigate } from "react-router-dom"
+import { Link, NavLink, useNavigate } from "react-router-dom"
 import { Button } from "../ui/button"
-import { useFrappeAuth } from "frappe-react-sdk"
+import { useFrappeAuth, useFrappeGetDoc } from "frappe-react-sdk"
 import { toast } from "sonner"
 import { LogOut } from "lucide-react"
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar"
@@ -11,6 +11,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover"
 
 const Nav = () => {
     const { currentUser, isLoading, isValidating, logout } = useFrappeAuth()
+    const { data } = useFrappeGetDoc<any>('User', currentUser ?? undefined)    
 
     const navigate = useNavigate()
 
@@ -23,6 +24,8 @@ const Nav = () => {
     // if (error) {
     //     return <>{JSON.stringify(error)}</>;
     // }
+    // console.log(currentUser);
+
 
     return (
         <div className="border dark:bg-gray-700 bg-sky-50 w-[100%] p-4 ">
@@ -41,7 +44,12 @@ const Nav = () => {
                     <Popover>
                         <PopoverTrigger>
                             <Avatar className="inline-block items-center">
-                                <AvatarImage src="{data.user_image}" />
+                                {data ?
+                                    <AvatarImage src={data.user_image} alt="image" />
+                                    :
+                                    null
+                                }
+
                                 <AvatarFallback>{currentUser?.slice(0, 1)}</AvatarFallback>
                             </Avatar>
                         </PopoverTrigger>
