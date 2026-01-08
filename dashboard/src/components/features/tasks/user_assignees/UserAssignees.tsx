@@ -26,7 +26,7 @@ const UserAssignees = ({ users, taskID , mutate}: Props) => {
                 )
                 )}
             </div>
-            <NewAssign taskID={taskID} mutate={mutate}/>
+            {/* <NewAssign taskID={taskID} mutate={mutate}/> */}
 
         </>
     )

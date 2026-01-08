@@ -12,6 +12,8 @@ const ProjectDetails = () => {
     const { id } = useParams()
 
     const { data, isLoading, isValidating, error } = useFrappeGetDoc("Project", `${id}`)
+    console.log(data);
+
 
 
     if (isLoading) {
@@ -177,29 +179,57 @@ const ProjectDetails = () => {
 
                                 <AccordionContent>
 
-                                    {data?.users.map((everyUser: any) => (
-                                        <div className='flex gap-3'>
+                                    {data?.users.map((everyUser: any, idx: number) => (
+                                        <div key={idx} className='flex gap-3 justify-between'>
 
-                                            <Card className="dark:bg-gray-700 p-2 mb-2 gap-2">
+                                            <Card className="dark:bg-gray-700 p-2 mb-2 gap-2 w-[25%]">
                                                 <CardDescription>Email</CardDescription>
                                                 <CardTitle className="ml-5 mr-5 font-semibold tabular-nums @[250px]/card:text-3xl">
                                                     {everyUser.user}
                                                 </CardTitle>
                                             </Card>
 
-                                            <Card className="dark:bg-gray-700 p-2  mb-2 gap-2">
+                                            <Card className="dark:bg-gray-700 p-2  mb-2 gap-2 w-[25%]">
                                                 <CardDescription>Full Name</CardDescription>
                                                 <CardTitle className="ml-5  mr-5 font-semibold tabular-nums @[250px]/card:text-3xl">
                                                     {everyUser.full_name}
                                                 </CardTitle>
                                             </Card>
 
-                                            <Card className="dark:bg-gray-700 p-2 mb-2 gap-2">
+                                            <Card className="dark:bg-gray-700 p-2 mb-2 gap-2 w-[25%]">
                                                 <CardDescription>Welcome Email Sent</CardDescription>
                                                 <CardTitle className="text-center">
-                                                    {everyUser.welcome_email_sent === 1 ?  <>{everyUser.welcome_email_sent} <CheckCircle /> </>   : <Circle /> }
+                                                    {everyUser.welcome_email_sent === 1 ?
+                                                        <div className='flex items-center justify-evenly'> <CheckCircle /><p> true</p> </div>
+                                                        :
+                                                        <div className='flex items-center justify-evenly'> <Circle /><p> false</p> </div>
+
+                                                    }
                                                 </CardTitle>
                                             </Card>
+
+                                            <Card className="dark:bg-gray-700 p-2 mb-2 gap-2 w-[25%]">
+                                                <CardDescription>view attachments</CardDescription>
+                                                <CardTitle className="text-center">
+                                                    {everyUser.view_attachments === 1 ?
+                                                        <div className='flex items-center justify-evenly'> <CheckCircle /><p> true</p> </div>
+                                                        :
+                                                        <div className='flex items-center justify-evenly'> <Circle /><p> false</p> </div>}
+                                                </CardTitle>
+                                            </Card>
+
+
+                                            <Card className="dark:bg-gray-700 p-2 mb-2 gap-2 w-[25%]">
+                                                <CardDescription>hide timesheets</CardDescription>
+                                                <CardTitle className="text-center">
+                                                    {everyUser.hide_timesheets === 1 ?
+                                                        <div className='flex items-center justify-evenly'> <CheckCircle /><p> true</p> </div>
+                                                        :
+                                                        <div className='flex items-center justify-evenly'> <Circle /><p> false</p> </div>}
+                                                </CardTitle>
+                                            </Card>
+
+
                                         </div>
                                     ))}
 

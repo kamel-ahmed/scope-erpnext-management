@@ -458,34 +458,55 @@ const ProjectUserField = () => {
     })
 
     return <div className='text-start w-[100%]'>
-        <Button onClick={() => append({ user: '', welcome_email_sent: 1 })} type='button' className='mb-2'><PlusCircle /></Button>
+        <Button onClick={() => append({ user: '', welcome_email_sent: 0, view_attachments: 0, hide_timesheets: 0 })} type='button' className='mb-2'><PlusCircle /> User </Button>
 
 
         {fields.map((row, index) => (
 
 
-            <div key={row.id} className='flex gap-5 mb-2 w-full'>
+            <div key={row.id} className='flex justify-between gap-5 mb-2 w-full'>
                 <FormField
                     control={form.control}
                     name={`users.${index}.user`}
                     rules={{ required: 'user is required' }}
                     render={({ field }) => (
-                        <FormItem className='w-[100%]'>
+                        <FormItem className='w-[30%]'>
                             <LinkField doctype="User" value={field.value} onChange={field.onChange} />
                             <FormMessage />
                         </FormItem>
                     )}
                 />
 
+                {/* always = 1 (depended on system) */}
                 <FormField
                     control={form.control}
                     name={`users.${index}.welcome_email_sent`}
-
                     render={({ field }) => (
-                        <FormItem className='w-[100%]'>
-                            <Label>welcome_email_sent</Label>
-                            <Checkbox checked={field.value} onCheckedChange={field.onChange} />
-                            <FormMessage />
+                        <FormItem className="flex items-center">
+                            <Checkbox className='border-black' disabled checked value={field.value} onCheckedChange={field.onChange} />
+                            <Label>welcome email sent</Label>
+                        </FormItem>
+                    )}
+                />
+
+                <FormField
+                    control={form.control}
+                    name={`users.${index}.view_attachments`}
+                    render={({ field }) => (
+                        <FormItem className="flex items-center">
+                            <Checkbox className='border-black' value={field.value} onCheckedChange={field.onChange} />
+                            <Label className="text-xs">view attachments</Label>
+                        </FormItem>
+                    )}
+                />
+
+                <FormField
+                    control={form.control}
+                    name={`users.${index}.hide_timesheets`}
+                    render={({ field }) => (
+                        <FormItem className="flex items-center">
+                            <Checkbox className='border-black' value={field.value} onCheckedChange={field.onChange} />
+                            <Label className="text-xs">hide timesheets</Label>
                         </FormItem>
                     )}
                 />

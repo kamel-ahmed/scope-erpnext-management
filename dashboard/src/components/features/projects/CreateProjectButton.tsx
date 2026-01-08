@@ -1,4 +1,4 @@
-import { PlusCircleIcon } from "lucide-react"
+import { Plus, PlusCircleIcon, Trash } from "lucide-react"
 import { Button } from "../../ui/button"
 import {
     Dialog,
@@ -10,7 +10,7 @@ import {
     DialogTrigger,
 } from "../../ui/dialog"
 import { Input } from "../../ui/input"
-import { useForm } from "react-hook-form"
+import { useFieldArray, useForm, useFormContext } from "react-hook-form"
 import type { Project } from "../../../types/Projects/Project"
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "../../ui/form"
 import LinkField from "../../common/FormFields/LinkField"
@@ -20,6 +20,10 @@ import { toast } from "sonner"
 import { Link, NavLink } from "react-router-dom"
 import { getUserDefault } from "../../../lib/defaults"
 import ErrorAlert from "../../common/ErrorAlert"
+import { Field } from "../../ui/field"
+import { Checkbox } from "../../ui/checkbox"
+import { Label } from "../../ui/label"
+import { Value } from "@radix-ui/react-select"
 
 type props = {
     onClose: VoidFunction
@@ -165,6 +169,11 @@ const ProjectForm = ({ onClose, mutate }: props) => {
                         />
 
 
+                        {/* User child field */}
+                        <AddUserToProject />
+
+
+
 
                     </div>
                     <DialogFooter className="mt-10 gap-10 ">
@@ -177,6 +186,76 @@ const ProjectForm = ({ onClose, mutate }: props) => {
                 </form>
             </Form>
         </>
+    )
+
+
+}
+
+const AddUserToProject = () => {
+
+    const form = useFormContext()
+
+    const { fields, append, remove } = useFieldArray({
+        // control: form.control,
+        name: "users"
+    })
+
+    return (
+        <div>
+
+            <Button variant="outline" onClick={() => append({ user: "" })}><Plus /> User</Button>
+            {
+                fields.map((row, index) => (
+                    <div key={row.id} className="flex justify-between mt-2">
+                        <FormField
+                            control={form.control}
+                            name={`users.${index}.user`}
+                            rules={{ required: 'user is required' }}
+                            render={({ field }) => (
+                                <FormItem>
+                                    {/* <FormLabel>add user</FormLabel> */}
+                                    <LinkField doctype="User" value={field.value} onChange={field.onChange} />
+                                </FormItem>
+                            )}
+                        />
+
+                        <FormField
+                            control={form.control}
+                            name={`users.${index}.view_attachments`}
+                            render={({ field }) => (
+                                <FormItem className="flex items-center">
+
+                                    <Checkbox value={field.value} onCheckedChange={field.onChange}/>
+
+                                    <Label className="text-xs">view attachments</Label>
+
+                                </FormItem>
+                            )}
+                        />
+
+                        {/* <FormField
+                            control={form.control}
+                            name={`users.${index}.welcome_email_sent`}
+                            render={({ field }) => (
+                                <FormItem className="flex items-center">
+
+                                    <Checkbox value={field.value} onCheckedChange={field.onChange}/>
+
+                                    <Label className="text-xs">welcome_email_sent</Label>
+
+                                </FormItem>
+                            )}
+                        /> */}
+
+
+
+
+
+                        <Button variant="destructive" onClick={() => { remove(index) }}><Trash /></Button>
+                    </div>
+                )
+                )}
+        </div>
     )
 
 
