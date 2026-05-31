@@ -54,7 +54,7 @@ const Tasks = () => {
             ["name", "like", `%${debounce}%`],
             ["subject", "like", `%${debounce}%`]
         ] : []
-    },[debounce])
+    },[debounce , status , priority ])
 
     // const resetFelters = () => {
     //     setStatus("")

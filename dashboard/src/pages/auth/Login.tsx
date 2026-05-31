@@ -1,13 +1,14 @@
 import { useState } from "react"
-import { Button } from "../components/ui/button"
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "../components/ui/card"
-import { Input } from "../components/ui/input"
-import { Label } from "../components/ui/label"
+import { Button } from "../../components/ui/button"
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "../../components/ui/card"
+import { Input } from "../../components/ui/input"
+import { Label } from "../../components/ui/label"
 import { useFrappeAuth } from "frappe-react-sdk"
-import { Spinner } from "../components/ui/spinner"
+import { Spinner } from "../../components/ui/spinner"
 import { toast } from "sonner"
 import { Eye, EyeOff } from "lucide-react"
-import Layout from "./Layout"
+import Layout from "../Layout"
+import { Link } from "react-router-dom"
 
 
 const Login = () => {
@@ -16,7 +17,6 @@ const Login = () => {
     const [userName, setUserName] = useState("")
     const [password, setPassword] = useState("")
     const [showPassword, setShowPassword] = useState(false)
-
 
 
 
@@ -108,6 +108,9 @@ const Login = () => {
                                     </div>
                                 </div>
                             </form>
+                            <div className="flex justify-end mt-2 underline">
+                                <Link to="/forgot" >Forget Password</Link>
+                            </div>
                         </CardContent>
                         <CardFooter className="flex-col gap-2">
                             <Button onClick={handleLogin} type="submit" className="w-30">
