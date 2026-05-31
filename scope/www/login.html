@@ -197,7 +197,16 @@
     </section>
 
     <section class='for-forgot'>
-        {{ logo_section('Forgot Password') }}
+            {%if boot.theme.logo %}
+            <p style="text-align:center ; ">
+                <img src={{boot.theme.logo}} width="100px" height="100px" alt="custom_logo" /><br>
+                <span style="font-size:large ; font-weight:bold">Forget Password</span>
+            </p>
+            {%else%}
+                {{ logo_section('Forgot Password') }}
+            {%endif%}
+            <!-- {{ logo_section('Forgot Password') }} -->
+            
         <div class="login-content page-card">
             <form class="form-signin form-forgot hide" role="form">
                 <div class="page-card-body">

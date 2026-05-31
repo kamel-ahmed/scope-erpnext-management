@@ -2,7 +2,7 @@ import { Outlet } from "react-router-dom"
 import Nav from "../components/common/Nav"
 import Sidebar from "../components/common/Sidebar"
 import { useFrappeAuth } from "frappe-react-sdk"
-import Login from "./Login"
+import Login from "./auth/Login"
 
 
 const Layout = () => {
@@ -13,7 +13,6 @@ const Layout = () => {
                 <div className="dark:bg-gray-800 flex">
 
                     <div>
-
                         <Sidebar />
                     </div>
                     <div className="w-[100%]">
@@ -27,7 +26,9 @@ const Layout = () => {
                 </div>
 
                 :
+                
                 <Login />
+                
             }
 
         </>

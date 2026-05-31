@@ -2,7 +2,7 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
 import { Toaster } from "./components/ui/sonner"
-import {createBrowserRouter, RouterProvider,} from "react-router-dom";
+import { createBrowserRouter, RouterProvider, } from "react-router-dom";
 import Projects from './pages/project/Projects.tsx';
 import Dashboard from './pages/Dashboard.tsx';
 import ErrorPage from './pages/ErrorPage.tsx';
@@ -13,9 +13,15 @@ import ProjectDetails from './pages/project/ProjectDetails.tsx';
 import Tasks from './pages/tasks/Tasks.tsx';
 import NewTask from './pages/tasks/NewTask.tsx';
 import NewProject from './pages/project/NewProject.tsx';
+import ForgetPassword from './pages/auth/ForgetPassword.tsx';
+import Login from './pages/auth/Login.tsx';
 // import NewProject from './pages/project/NewProject.tsx';
 
 const router = createBrowserRouter([
+  {
+    path: "/forgot",
+    element: <ForgetPassword />
+  },
   {
     path: "/",
     element: <App />,
